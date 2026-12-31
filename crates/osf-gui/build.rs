@@ -170,12 +170,18 @@ fn main() {
             std::fs::write(&ico_path, ico_bytes).expect("failed to write openspacefix.ico");
 
             let mut res = winresource::WindowsResource::new();
+            res.set_language(0x0409); // English (United States)
             res.set_icon(ico_path.to_str().expect("non-UTF8 icon path"));
             res.set("ProductName", "OpenSpaceFix");
             res.set(
                 "FileDescription",
                 "OpenSpaceFix // P2P Transport & Virtual LAN Utility",
             );
+            res.set(
+                "LegalCopyright",
+                "OpenSpaceFix Contributors (LGPL-3.0-or-later)",
+            );
+            res.set("OriginalFilename", "openspacefix-gui.exe");
             res.compile()
                 .expect("failed to compile Windows icon resource");
         }
