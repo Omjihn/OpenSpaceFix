@@ -96,7 +96,7 @@
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="#download">[DOWNLOAD LATEST]</a>
-            <a class="btn" href="#capabilities">[NEW FEATURES]</a>
+            <a class="btn" href="#capabilities">[FEATURES]</a>
             <a class="btn" href="#quickstart">[QUICK START]</a>
           </div>
 
@@ -383,7 +383,7 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title"><span class="slash">//</span>CORE CAPABILITIES &amp; VISUAL ARCHITECTURE</h2>
-          <span class="section-meta">NEW IN OSF-VLAN, CORE, GUI &amp; NATIVE BRIDGE</span>
+          <span class="section-meta">OSF-VLAN · CORE · GUI · NATIVE BRIDGE</span>
         </div>
 
         <div class="cap-grid">
@@ -804,9 +804,26 @@
           <span class="section-meta">GUI OR CLI · ZERO ACCOUNTS REQUIRED</span>
         </div>
 
+        <div class="qs-gui-banner">
+          <span>
+            <strong>Prefer a GUI?</strong> Most players never touch the CLI — launch
+            <code>openspacefix-gui</code>, host or join a room, and click
+            <strong>PATCH</strong>, <strong>START VLAN</strong>, or
+            <strong>START FILE SHARE (NO TUN)</strong>.
+          </span>
+          <a
+            class="btn btn-sm"
+            href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/GETTING_STARTED.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >[GUI WALKTHROUGHS →]</a>
+        </div>
+
         <div class="tabs-header" role="tablist" aria-label="Quick start scenarios">
           <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-qs-tab="steam">STEAMWORKS CO-OP</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-qs-tab="minecraft">MINECRAFT LAN</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-qs-tab="fileshare">FILE SHARE (NO TUN)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-qs-tab="permroom">PERMANENT ROOMS</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-qs-tab="ollama">LAN BRIDGE &amp; OLLAMA</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-qs-tab="daemon">ALWAYS-ON DAEMON</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-qs-tab="relay">SELF-HOST RELAY</button>
@@ -863,6 +880,46 @@ osf-vlan --room A3F91C --signal tls://&lt;RELAY_HOST&gt;:39660 --relay &lt;RELAY
           </div>
         </div>
 
+        <!-- FILE SHARE (NO TUN) -->
+        <div class="tab-panel" data-qs-pane="fileshare">
+          <p class="tab-intro">
+            Send multi-GB modpacks, game saves, videos, or entire folders directly peer-to-peer with
+            end-to-end encryption, SHA-256 verification, and FastCDC diff sync —
+            <strong>zero Admin/UAC prompts and no TUN driver needed</strong>.
+          </p>
+          <ol class="qs-steps">
+            <li><strong>Join the same room:</strong> On the <strong>ROOM</strong> tab, both players connect to the same room code (Quick or Permanent).</li>
+            <li><strong>Start userspace file share:</strong> Click <strong>START FILE SHARE (NO TUN)</strong> — runs completely unprivileged with no Virtual LAN service required.</li>
+            <li><strong>Approve &amp; send:</strong> Approve your friend when prompted, then drag and drop any file or folder onto the room window (or click send next to their name in <strong>PEERS</strong>).</li>
+            <li><strong>Accept &amp; diff-sync:</strong> Your friend accepts the transfer — subsequent updates to an existing folder or modpack transfer only the changed chunks.</li>
+          </ol>
+        </div>
+
+        <!-- PERMANENT ROOMS -->
+        <div class="tab-panel" data-qs-pane="permroom">
+          <p class="tab-intro">
+            Create a saved, encrypted room for your recurring friend group with Argon2id passphrase
+            derivation, an Ed25519 peer allowlist, and <code>osf://join/...</code> invite links
+            (the passphrase is never leaked inside the link).
+          </p>
+          <ol class="qs-steps">
+            <li><strong>Create the room:</strong> On the <strong>ROOM</strong> tab, click <strong>+ NEW PERMANENT ROOM</strong> and pick a name (e.g. <code>FRIDAY-COOP</code>).</li>
+            <li><strong>Lock it down:</strong> Set a <strong>Passphrase</strong> (enables ChaCha20-Poly1305 E2EE) and optionally enable <strong>Allowlist</strong> + <strong>Host Approval</strong> for trusted Ed25519 keys.</li>
+            <li><strong>Share &amp; reconnect:</strong> Click <strong>COPY LINK</strong> to invite friends. Next launch, reconnect in one click under <strong>SAVED PERMANENT ROOMS</strong> (or enable tray auto-connect on startup).</li>
+          </ol>
+          <div class="code-block">
+            <div class="code-header">
+              <span>CLI EQUIVALENT (OPTIONAL HEADLESS .INI EXPORT)</span>
+              <button type="button" class="btn btn-sm copy-btn" data-copy-target="code-permroom">[COPY]</button>
+            </div>
+            <pre id="code-permroom"><span class="code-comment"># Join/host a passphrase + allowlist room and export a reusable headless .ini</span>
+osf-vlan --room FRIDAY-COOP-2026 --signal public \
+  --passphrase "strong-room-secret" \
+  --allow-pubkey "&lt;FRIEND_64_HEX_PUBKEY&gt;" \
+  --write-config friday-coop.ini</pre>
+          </div>
+        </div>
+
         <!-- LAN BRIDGE & OLLAMA -->
         <div class="tab-panel" data-qs-pane="ollama">
           <p class="tab-intro">
@@ -900,12 +957,12 @@ curl http://10.66.0.1:11434/api/tags</pre>
             <pre id="code-daemon"><span class="code-comment"># Linux: run multi-room headless daemon directly</span>
 osf-vlan --daemon --config-dir /etc/openspacefix/rooms.d
 
-<span class="code-comment"># Linux: install systemd unit (persists identity.key in /var/lib/openspacefix)</span>
+<span class="code-comment"># Linux: install systemd unit (from git repo deploy/; persists identity.key in /var/lib/openspacefix)</span>
 sudo cp deploy/osf-vlan.service /etc/systemd/system/
 sudo systemctl enable --now osf-vlan
 sudo systemctl reload osf-vlan   <span class="code-comment"># immediate SIGHUP hot-reload</span>
 
-<span class="code-comment"># Windows (Admin PowerShell): native SCM headless service</span>
+<span class="code-comment"># Windows (Admin PowerShell, from git repo deploy/): native SCM headless service</span>
 .\deploy\install-osf-vlan-service.ps1 -BinPath .\osf-vlan.exe -ConfigDir C:\ProgramData\OpenSpaceFix\rooms.d</pre>
           </div>
         </div>
@@ -949,9 +1006,9 @@ openspacefix benchmark --room ABC123 --relay &lt;VPS_HOST&gt;:39661 --count 50</
               <span>LINUX / STEAM DECK / HEROIC / LUTRIS</span>
               <button type="button" class="btn btn-sm copy-btn" data-copy-target="code-linux">[COPY]</button>
             </div>
-            <pre id="code-linux"><span class="code-comment"># Optional: install root-owned CAP_NET_ADMIN helper (keeps openspacefix-gui unprivileged)</span>
-sudo install -D -m 0755 -o root -g root ./osf-vlan /usr/local/lib/openspacefix/osf-vlan
-sudo setcap cap_net_admin+ep /usr/local/lib/openspacefix/osf-vlan
+            <pre id="code-linux"><span class="code-comment"># Optional: install group-restricted CAP_NET_ADMIN helper (0750 root:osf-vlan, keeps GUI unprivileged)</span>
+./openspacefix install-service
+<span class="code-comment"># Remove cleanly anytime: ./openspacefix uninstall-service</span>
 
 <span class="code-comment"># Register a patched game in Heroic or Lutris with WINEDLLOVERRIDES pre-set</span>
 ./openspacefix export-heroic "/path/to/GameDir"
@@ -1109,6 +1166,57 @@ EnableIpv6=false</pre>
         <div class="docs-grid">
           <a
             class="doc-card"
+            href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/GETTING_STARTED.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="doc-card-head">
+              <span class="doc-file">GETTING_STARTED.md</span>
+              <span class="pill pill-green">START HERE</span>
+            </div>
+            <p class="doc-desc">
+              Plain-English GUI walkthroughs for Steam co-op, Minecraft LAN, NO-TUN file sharing,
+              Ollama/NAS bridging, and permanent friend-group rooms.
+            </p>
+            <span class="doc-cta">[OPEN DOC] →</span>
+          </a>
+
+          <a
+            class="doc-card"
+            href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/TROUBLESHOOTING.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="doc-card-head">
+              <span class="doc-file">TROUBLESHOOTING.md</span>
+              <span class="pill pill-orange">FAQ</span>
+            </div>
+            <p class="doc-desc">
+              Quick fixes for NAT/CGNAT, Windows Defender/SmartScreen, slow-host auto-invite timing,
+              Steam game updates, and Minecraft LAN discovery.
+            </p>
+            <span class="doc-cta">[OPEN DOC] →</span>
+          </a>
+
+          <a
+            class="doc-card"
+            href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/PATCHING.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="doc-card-head">
+              <span class="doc-file">PATCHING.md</span>
+              <span class="pill pill-white">GAMES</span>
+            </div>
+            <p class="doc-desc">
+              Steamworks &amp; Epic/EOS patching, nested Unity DLLs, experimental overlay builds,
+              local handlers, and safe manifest-tracked reverts.
+            </p>
+            <span class="doc-cta">[OPEN DOC] →</span>
+          </a>
+
+          <a
+            class="doc-card"
             href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/VIRTUAL_LAN.md"
             target="_blank"
             rel="noopener noreferrer"
@@ -1232,6 +1340,10 @@ EnableIpv6=false</pre>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             <a
               class="btn btn-sm"
+              href="https://github.com/Omjihn/OpenSpaceFix/releases/latest/download/SHA256SUMS.txt"
+            >[SHA256SUMS.TXT]</a>
+            <a
+              class="btn btn-sm"
               href="https://github.com/Omjihn/OpenSpaceFix/releases/latest/download/wrappers.sha256"
             >[WRAPPERS.SHA256]</a>
             <a
@@ -1280,7 +1392,7 @@ EnableIpv6=false</pre>
             <ul class="dl-list">
               <li><code>openspacefix-gui</code>, <code>openspacefix</code>, <code>osf-vlan</code>, <code>osf-relay</code></li>
               <li>Native <code>libsteam_api.so</code> + bundled Windows Proton DLLs</li>
-              <li><code>openspacefix-heroic.sh</code> + <code>systemd</code> unit with <code>SIGHUP</code> reload</li>
+              <li><code>openspacefix-heroic.sh</code>, <code>openspacefix.desktop</code> &amp; <code>openspacefix.svg</code> icon</li>
             </ul>
             <div class="dl-links">
               <a
@@ -1308,7 +1420,7 @@ EnableIpv6=false</pre>
             <ul class="dl-list">
               <li>Self-hosted <code>osf-relay</code> for VPS &amp; Raspberry Pi</li>
               <li>Headless <code>osf-vlan --daemon --config-dir</code> for ARM64 servers</li>
-              <li>Or deploy directly with <code>deploy/docker-compose.yml</code></li>
+              <li>Deploy with <code>deploy/docker-compose.yml</code> &amp; <code>deploy/osf-vlan.service</code> (in repo)</li>
             </ul>
             <div class="dl-links">
               <a
@@ -1332,6 +1444,13 @@ EnableIpv6=false</pre>
                 <span>[OSF-VLAN ARM64]</span>
                 <span class="dl-filename">.tar.gz</span>
               </a>
+              <a
+                class="btn"
+                href="https://github.com/Omjihn/OpenSpaceFix/releases/latest/download/openspacefix-cli-linux-aarch64.tar.gz"
+              >
+                <span>[OPENSPACEFIX CLI ARM64]</span>
+                <span class="dl-filename">.tar.gz</span>
+              </a>
             </div>
           </article>
         </div>
@@ -1341,19 +1460,29 @@ EnableIpv6=false</pre>
 
   <!-- BOTTOM STATUS BAR -->
   <footer class="footer-bar">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="status-indicator status-green">
-          <span class="status-dot"></span>LGPL-3.0-OR-LATER
-        </span>
-        <span>NO ACCOUNTS · NO TELEMETRY · ZERO INSTALLER</span>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <span class="status-indicator status-green">
+            <span class="status-dot"></span>LGPL-3.0-OR-LATER
+          </span>
+          <span>NO ACCOUNTS · NO TELEMETRY · ZERO INSTALLER</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/Omjihn/OpenSpaceFix" target="_blank" rel="noopener noreferrer">GITHUB</a>
+          <a href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener noreferrer">GETTING STARTED</a>
+          <a href="https://github.com/Omjihn/OpenSpaceFix/tree/main/docs" target="_blank" rel="noopener noreferrer">DOCS</a>
+          <a href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/TROUBLESHOOTING.md" target="_blank" rel="noopener noreferrer">TROUBLESHOOTING</a>
+          <a href="https://github.com/Omjihn/OpenSpaceFix/issues" target="_blank" rel="noopener noreferrer">ISSUES</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/Omjihn/OpenSpaceFix" target="_blank" rel="noopener noreferrer">GITHUB</a>
-        <a href="https://github.com/Omjihn/OpenSpaceFix/tree/main/docs" target="_blank" rel="noopener noreferrer">DOCS</a>
-        <a href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/VIRTUAL_LAN.md" target="_blank" rel="noopener noreferrer">VIRTUAL LAN</a>
-        <a href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/RELAY_HOSTING.md" target="_blank" rel="noopener noreferrer">RELAY GUIDE</a>
-        <a href="https://github.com/Omjihn/OpenSpaceFix/issues" target="_blank" rel="noopener noreferrer">ISSUES</a>
+      <div class="footer-credits">
+        <span>
+          Built with thanks to
+          <a href="https://gitlab.com/Mr_Goldberg/goldberg_emulator" target="_blank" rel="noopener noreferrer">Mr_Goldberg (Goldberg Steam Emulator)</a>,
+          <a href="https://github.com/Detanup01/gbe_fork" target="_blank" rel="noopener noreferrer">Detanup01 &amp; gbe_fork contributors</a>, and
+          <a href="https://github.com/ValveSoftware/GameNetworkingSockets" target="_blank" rel="noopener noreferrer">ValveSoftware/GameNetworkingSockets</a>.
+        </span>
       </div>
     </div>
   </footer>
