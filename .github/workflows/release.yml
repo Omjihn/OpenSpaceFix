@@ -291,6 +291,18 @@ jobs:
           cp target/release/osf-vlan stage-linux/
           cp tools/linux/openspacefix-heroic.sh stage-linux/
           chmod +x stage-linux/openspacefix-heroic.sh
+          cp site/favicon.svg stage-linux/openspacefix.svg
+          cat > stage-linux/openspacefix.desktop <<'EOF'
+          [Desktop Entry]
+          Type=Application
+          Version=1.0
+          Name=OpenSpaceFix
+          Comment=OpenSpaceFix P2P & Virtual LAN Utility
+          Exec=openspacefix-gui
+          Icon=openspacefix
+          Terminal=false
+          Categories=Network;Game;
+          EOF
           cp target/release/osf-vlan dist/osf-vlan-linux/
           if [ -f gbe-out-linux/libsteam_api.so ]; then
             cp gbe-out-linux/libsteam_api.so stage-linux/

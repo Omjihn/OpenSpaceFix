@@ -36,6 +36,7 @@ pub fn format_linux_desktop_entry(exe_path: &Path, start_in_tray: bool) -> Strin
          Name=OpenSpaceFix\n\
          Comment=OpenSpaceFix P2P & Virtual LAN Utility\n\
          Exec={exec}\n\
+         Icon=openspacefix\n\
          Terminal=false\n\
          X-GNOME-Autostart-enabled=true\n"
     )

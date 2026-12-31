@@ -54,9 +54,9 @@ fn main() -> eframe::Result<()> {
 
     let start_hidden = initial_deep_link.is_none() && (cli_tray || read_start_in_tray_pref());
     let icon = egui::IconData {
-        rgba: tray::generate_app_icon_rgba(),
-        width: 32,
-        height: 32,
+        rgba: tray::generate_app_icon_rgba_sized(64, false),
+        width: 64,
+        height: 64,
     };
 
     let mut viewport = egui::ViewportBuilder::default()

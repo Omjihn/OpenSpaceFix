@@ -25,25 +25,32 @@ pub enum TrayCommand {
 }
 
 /// Generates a crisp 32x32 RGBA monochrome industrial OpenSpaceFix icon (4096 bytes).
+#[cfg(test)]
 pub fn generate_app_icon_rgba() -> Vec<u8> {
     generate_app_icon_rgba_with_badge(false)
 }
 
-/// Generates the 32x32 RGBA icon (R2-A P2P Bypass Ring + Slashed Server),
-/// optionally overlaid with an orange/red alert badge in the top-right corner
-/// when unread tray alerts are pending.
+/// Generates the 32x32 RGBA icon, optionally overlaid with an orange/red alert badge
+/// in the top-right corner when unread tray alerts are pending.
 pub fn generate_app_icon_rgba_with_badge(has_alert: bool) -> Vec<u8> {
-    const W: usize = 32;
-    const H: usize = 32;
-    let mut rgba = vec![0u8; W * H * 4];
+    generate_app_icon_rgba_sized(32, has_alert)
+}
 
-    // Evaluate R2-A logo in 128x128 design space (scaled 0.88 inside a 128x128 rounded badge)
+/// Generates a square RGBA icon (R2-A P2P Bypass Ring + Slashed Server) at any size,
+/// using 4x4 supersampling and optionally overlaying an unread alert badge.
+pub fn generate_app_icon_rgba_sized(size: usize, has_alert: bool) -> Vec<u8> {
+    let w = size;
+    let h = size;
+    let scale = 128.0 / size as f32;
+    let mut rgba = vec![0u8; w * h * 4];
+
+    // Evaluate R2-A logo in 128x128 design space (scaled 0.86 inside a 128x128 rounded badge)
     let sample_logo = |px: f32, py: f32| -> (f32, f32) {
-        // Map [0, 32] -> [0, 128]
-        let x0 = px * 4.0;
-        let y0 = py * 4.0;
+        // Map [0, size] -> [0, 128]
+        let x0 = px * scale;
+        let y0 = py * scale;
 
-        // Rounded dark badge (rx = 18 in 128-space -> ~4.5px corner radius)
+        // Rounded dark badge (rx = 18 in 128-space)
         let bx = (x0 - 64.0).abs() - 46.0;
         let by = (y0 - 64.0).abs() - 46.0;
         let badge_sdf = bx.max(0.0).hypot(by.max(0.0)) + bx.max(by).min(0.0) - 18.0;
@@ -104,11 +111,16 @@ pub fn generate_app_icon_rgba_with_badge(has_alert: bool) -> Vec<u8> {
         (0.0, 1.0) // dark badge background
     };
 
-    for y in 0..H {
-        for x in 0..W {
-            let idx = (y * W + x) * 4;
+    let alert_cx = 24.5_f32 / 32.0 * size as f32;
+    let alert_cy = 7.5_f32 / 32.0 * size as f32;
+    let alert_r_inner = 4.8_f32 / 32.0 * size as f32;
+    let alert_r_outer = 6.2_f32 / 32.0 * size as f32;
 
-            // 4x4 supersampling for crisp anti-aliased edges at 32x32
+    for y in 0..h {
+        for x in 0..w {
+            let idx = (y * w + x) * 4;
+
+            // 4x4 supersampling for crisp anti-aliased edges
             let mut fg_acc = 0.0_f32;
             let mut alpha_acc = 0.0_f32;
             for sy in 0..4 {
@@ -131,15 +143,15 @@ pub fn generate_app_icon_rgba_with_badge(has_alert: bool) -> Vec<u8> {
             };
 
             if has_alert {
-                let adx = x as f32 - 24.5;
-                let ady = y as f32 - 7.5;
+                let adx = x as f32 - alert_cx;
+                let ady = y as f32 - alert_cy;
                 let adist = (adx * adx + ady * ady).sqrt();
-                if adist <= 4.8 {
+                if adist <= alert_r_inner {
                     r = 255;
                     g = 90;
                     b = 38;
                     a = 255;
-                } else if adist <= 6.2 {
+                } else if adist <= alert_r_outer {
                     r = 12;
                     g = 12;
                     b = 12;
