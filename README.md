@@ -35,6 +35,8 @@
 > - **[Sharing Local Ollama, Jellyfin, or Home NAS](./docs/GETTING_STARTED.md#4-share-local-ollama-jellyfin-or-a-home-nas-with-friends)** (Host-to-LAN Bridge)
 > - **[Permanent Private Friend-Group Rooms](./docs/GETTING_STARTED.md#5-set-up-a-permanent-private-room-for-your-friend-group)** (E2EE + Ed25519 allowlist)
 
+> **Note:** OpenSpaceFix is developed with AI assistance.
+
 **OpenSpaceFix** is an open-source multiplayer preservation and peer-to-peer networking layer for Steamworks games, paired with **`osf-vlan`** — a zero-account, self-hostable Virtual TUN/TAP LAN (an open-source alternative to Hamachi/Radmin VPN) for LAN-only games, dedicated servers, and local services. It provides a drop-in replacement for `steam_api64.dll` / `steam_api.dll` (and `libsteam_api.so` on Linux) so P2P and co-op games can run over LAN, direct NAT-punched P2P (`GameNetworkingSockets`), a self-hosted relay (`osf-relay`), or an optional configurable Steam AppID tunnel.
 
 ---
@@ -192,5 +194,3 @@ OpenSpaceFix builds on the work of the open-source community, and would not be p
 - **[Mr_Goldberg](https://gitlab.com/Mr_Goldberg/goldberg_emulator)** — creator of the original **Goldberg Steam Emulator**, which laid the foundation for open-source Steamworks emulation.
 - **[Detanup01](https://github.com/Detanup01/gbe_fork)** and all **`gbe_fork`** contributors — for maintaining and extending the Goldberg Steam Emulator fork that powers OpenSpaceFix's Steamworks layer.
 - **[ValveSoftware/GameNetworkingSockets](https://github.com/ValveSoftware/GameNetworkingSockets)** — for the BSD-licensed P2P transport layer.
-
-> **Note:** OpenSpaceFix is developed with AI assistance.
