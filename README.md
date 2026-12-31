@@ -93,6 +93,9 @@ See [`docs/README.md`](./docs/README.md) for the full design documentation.
 ### Quick Build
 
 ```bash
+# Pull submodules (gbe_fork) if not cloned with --recurse-submodules
+git submodule update --init --recursive
+
 # Build Rust backend, CLI, and relay
 cargo build --workspace --release
 
@@ -179,3 +182,13 @@ You can always remove the service from **Config → VLAN Service → `REMOVE SER
 - **Contributing:** Contributions of all kinds are welcome — from reporting game compatibility (no coding required!) to Rust, C++, and docs PRs. See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 - **Troubleshooting:** Running into NAT, antivirus, slow-host lobby, or Virtual LAN issues? Check [`docs/TROUBLESHOOTING.md`](./docs/TROUBLESHOOTING.md).
 - **Security:** Please report vulnerabilities privately rather than opening a public issue. See [`SECURITY.md`](./SECURITY.md).
+
+---
+
+## Acknowledgments
+
+OpenSpaceFix builds on the work of the open-source community, and would not be possible without:
+
+- **[Mr_Goldberg](https://gitlab.com/Mr_Goldberg/goldberg_emulator)** — creator of the original **Goldberg Steam Emulator**, which laid the foundation for open-source Steamworks emulation.
+- **[Detanup01](https://github.com/Detanup01/gbe_fork)** and all **`gbe_fork`** contributors — for maintaining and extending the Goldberg Steam Emulator fork that powers OpenSpaceFix's Steamworks layer.
+- **[ValveSoftware/GameNetworkingSockets](https://github.com/ValveSoftware/GameNetworkingSockets)** — for the BSD-licensed P2P transport layer.
