@@ -1,0 +1,20 @@
+[Unit]
+Description=OpenSpaceFix Signaling and UDP Fallback Relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=osf
+Group=osf
+ExecStart=/usr/local/bin/osf-relay --bind 0.0.0.0 --signal-port 39660 --relay-port 39661
+Restart=always
+RestartSec=3
+Environment=RUST_LOG=info
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

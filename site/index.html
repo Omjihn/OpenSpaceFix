@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; connect-src 'self' https://api.github.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self';"
+  />
+  <title>OPENSPACEFIX // P2P Transport &amp; Virtual LAN Utility</title>
+  <meta
+    name="description"
+    content="OpenSpaceFix is an open-source Steamworks P2P multiplayer preservation layer and zero-account Virtual TUN/TAP LAN (osf-vlan) with Host-to-LAN Bridge, Per-Room Firewall Rules, Always-On headless daemon, and Dual-Stack IPv6 Direct P2P."
+  />
+  <meta property="og:title" content="OPENSPACEFIX // P2P Transport &amp; Virtual LAN Utility" />
+  <meta
+    property="og:description"
+    content="When Steam dies, your multiplayer doesn't have to. Portable Steamworks P2P wrapper + zero-account E2EE Virtual LAN with Host-to-LAN Bridge, IPv6 CGNAT bypass, and live hot-reload daemon."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <img src="./logo.svg" alt="OpenSpaceFix emblem" width="34" height="34" />
+        <span>OPENSPACEFIX <span class="brand-sub">// P2P TRANSPORT UTILITY</span></span>
+      </a>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary">
+        <a href="#capabilities">FEATURES</a>
+        <a href="#modules">MODULES</a>
+        <a href="#transport">SECURITY</a>
+        <a href="#quickstart">QUICK START</a>
+        <a href="#compare">COMPARE</a>
+        <a href="#docs">DOCS</a>
+        <a href="#download">DOWNLOAD</a>
+      </nav>
+
+      <div class="topbar-right">
+        <span class="pill" id="nav-version-pill">LATEST</span>
+        <a
+          class="btn btn-sm"
+          href="https://github.com/Omjihn/OpenSpaceFix"
+          target="_blank"
+          rel="noopener noreferrer"
+        >[GITHUB]</a>
+        <button
+          type="button"
+          class="btn btn-sm nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >[MENU]</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">
+            <span class="status-indicator status-green">
+              <span class="status-dot"></span>OPEN SOURCE · LGPL-3.0+
+            </span>
+            <span class="pill">ZERO ACCOUNT</span>
+            <span class="pill">PORTABLE BINARY</span>
+          </div>
+
+          <h1>P2P Multiplayer Preservation &amp; Zero-Account Virtual LAN</h1>
+
+          <blockquote class="hero-quote">
+            "When Steam dies, your multiplayer doesn't have to."
+          </blockquote>
+
+          <p class="hero-desc">
+            <strong>OpenSpaceFix</strong> is a drop-in replacement for
+            <code>steam_api64.dll</code>, <code>steam_api.dll</code>, and
+            <code>libsteam_api.so</code> paired with <strong><code>osf-vlan</code></strong> — a
+            portable, self-hostable Virtual TUN/TAP LAN (<code>10.66.0.0/24</code>) featuring
+            <strong>Host-to-LAN Bridge</strong>, <strong>Per-Room Firewall Rules</strong>,
+            <strong>Always-On headless daemon</strong> with live <code>.ini</code> hot-reload, and
+            <strong>Dual-Stack IPv6 Direct P2P</strong> to bypass IPv4 CGNAT.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#download">[DOWNLOAD LATEST]</a>
+            <a class="btn" href="#capabilities">[NEW FEATURES]</a>
+            <a class="btn" href="#quickstart">[QUICK START]</a>
+          </div>
+
+          <div class="hero-telemetry">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">TRANSPORT</span>
+              <span class="telemetry-value">LAN → IPv6/v4 STUN → RELAY</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">ENCRYPTION</span>
+              <span class="telemetry-value">CHACHA20 + ED25519 + ARGON2</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">DEPLOYMENT</span>
+              <span class="telemetry-value">GUI · TRAY · HEADLESS DAEMON</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE OSF-GUI WINDOW MOCKUP -->
+        <div class="gui-window" aria-label="Interactive openspacefix-gui preview">
+          <div class="gui-titlebar">
+            <span class="gui-titlebar-left">
+              <img src="./logo.svg" alt="" width="18" height="18" />
+              OPENSPACEFIX // P2P TRANSPORT UTILITY
+            </span>
+            <span class="status-indicator status-green">
+              <span class="status-dot"></span>IPv6 + IPv4 READY
+            </span>
+          </div>
+
+          <div class="gui-tabs" role="tablist" aria-label="GUI Preview Tabs">
+            <div class="gui-tab-group">
+              <button
+                type="button"
+                class="gui-tab active"
+                role="tab"
+                aria-selected="true"
+                data-gui-tab="room"
+              >ROOM: A3F91C</button>
+              <button
+                type="button"
+                class="gui-tab"
+                role="tab"
+                aria-selected="false"
+                data-gui-tab="bridge"
+              >BRIDGE / FW</button>
+              <button
+                type="button"
+                class="gui-tab"
+                role="tab"
+                aria-selected="false"
+                data-gui-tab="games"
+              >GAMES (3)</button>
+              <button
+                type="button"
+                class="gui-tab"
+                role="tab"
+                aria-selected="false"
+                data-gui-tab="net"
+              >NET / NAT</button>
+            </div>
+            <span class="pill pill-green">E2EE ACTIVE</span>
+          </div>
+
+          <div class="gui-body">
+            <!-- ROOM PANE -->
+            <div class="gui-pane active" data-gui-pane="room">
+              <div class="gui-bar">
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span class="kv-key">ROOM:</span>
+                  <span class="gui-room-code">A3F91C</span>
+                  <span class="pill pill-white">HOST</span>
+                  <span class="pill">AUTO</span>
+                </div>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  <button
+                    type="button"
+                    class="btn btn-sm"
+                    id="mock-copy-invite"
+                  >[COPY LINK]</button>
+                  <span class="pill pill-green">10.66.0.1</span>
+                </div>
+              </div>
+
+              <div class="gui-split">
+                <div class="gui-box">
+                  <div class="gui-box-title">
+                    <span>PEERS (3)</span>
+                    <span class="status-green">DUAL-STACK</span>
+                  </div>
+                  <div class="peer-row">
+                    <span><span class="peer-name">Alice</span> <span class="peer-ip">10.66.0.1</span></span>
+                    <span class="pill pill-green">YOU</span>
+                  </div>
+                  <div class="peer-row">
+                    <span><span class="peer-name">Bob</span> <span class="peer-ip">10.66.0.2</span></span>
+                    <span class="pill pill-green">14ms IPv6</span>
+                  </div>
+                  <div class="peer-row">
+                    <span><span class="peer-name">Cara</span> <span class="peer-ip">10.66.0.3</span></span>
+                    <span class="pill pill-green">38ms IPv4</span>
+                  </div>
+                </div>
+
+                <div class="gui-box">
+                  <div class="gui-box-title">
+                    <span>ROOM CHAT</span>
+                    <span>E2EE</span>
+                  </div>
+                  <div class="chat-line"><span class="chat-sys">[SYS]</span> Bob direct via IPv6 (CGNAT bypassed)</div>
+                  <div class="chat-line"><span class="chat-sys">[SYS]</span> LAN Bridge: 2 services advertised</div>
+                  <div class="chat-line"><span class="chat-who">Alice:</span> Ollama &amp; NAS ready on 10.66.0.1</div>
+                  <div class="chat-line"><span class="chat-who">Cara:</span> syncing modpack via diff sync</div>
+                </div>
+              </div>
+
+              <div class="bridge-strip">
+                <div class="bridge-strip-title">
+                  <span>BRIDGED LAN SERVICES (FROM APPROVED PEERS)</span>
+                  <span class="status-green">SIGNED</span>
+                </div>
+                <div class="bridge-strip-row">
+                  <span><strong>Local Ollama</strong> · 127.0.0.1:11434 → <code>10.66.0.1:11434</code></span>
+                  <span class="pill pill-white">MAPPED PORT</span>
+                </div>
+                <div class="bridge-strip-row">
+                  <span><strong>Home NAS</strong> · 192.168.1.50:445 (TCP)</span>
+                  <span class="pill pill-green">ROUTED /32</span>
+                </div>
+              </div>
+
+              <div class="xfer-bar-wrap">
+                <div class="xfer-meta">
+                  <span>DIFF SYNC → Cara: <strong>mods_pack/</strong> (78% · 14.2 MB/s · ETA 4s)</span>
+                  <span class="status-green">SHA-256 · NO-TUN OK</span>
+                </div>
+                <div class="xfer-track">
+                  <div class="xfer-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BRIDGE / FW PANE -->
+            <div class="gui-pane" data-gui-pane="bridge">
+              <div class="gui-box">
+                <div class="gui-box-title">
+                  <span>HOST-TO-LAN BRIDGE (SMOLTCP USERSPACE · ZERO OS NAT)</span>
+                  <span class="status-green">2 ACTIVE</span>
+                </div>
+                <div class="mini-rule-list">
+                  <div class="mini-rule-row">
+                    <span class="rule-label">Local Ollama</span>
+                    <span class="rule-meta">127.0.0.1 → :11434</span>
+                    <span class="rule-meta">TCP</span>
+                    <span class="rule-port">ANY PEER</span>
+                  </div>
+                  <div class="mini-rule-row">
+                    <span class="rule-label">Home NAS SMB</span>
+                    <span class="rule-meta">192.168.1.50 → :445</span>
+                    <span class="rule-meta">TCP</span>
+                    <span class="rule-port">BOB ONLY</span>
+                  </div>
+                </div>
+                <span class="game-meta">127.0.0.1 is mapped virtual-port-only (never routable as a split-tunnel CIDR).</span>
+              </div>
+
+              <div class="gui-box">
+                <div class="gui-box-title">
+                  <span>PER-ROOM FIREWALL RULES (LIVE UPDATEFILTER)</span>
+                  <span>8 TEMPLATES</span>
+                </div>
+                <div class="fw-tpl-pills" role="group" aria-label="Preview firewall template">
+                  <button type="button" class="fw-tpl-btn active" data-fw-tpl="jellyfin" aria-pressed="true">JELLYFIN</button>
+                  <button type="button" class="fw-tpl-btn" data-fw-tpl="ollama" aria-pressed="false">OLLAMA</button>
+                  <button type="button" class="fw-tpl-btn" data-fw-tpl="valheim" aria-pressed="false">VALHEIM</button>
+                  <button type="button" class="fw-tpl-btn" data-fw-tpl="minecraft" aria-pressed="false">MINECRAFT</button>
+                </div>
+                <div class="mini-rule-list" id="mock-fw-rules">
+                  <div class="mini-rule-row">
+                    <span class="rule-label">Jellyfin Web</span>
+                    <span class="rule-meta">INBOUND</span>
+                    <span class="rule-meta">TCP</span>
+                    <span class="rule-port">8096</span>
+                  </div>
+                  <div class="mini-rule-row">
+                    <span class="rule-label">Discovery UDP</span>
+                    <span class="rule-meta">BOTH</span>
+                    <span class="rule-meta">UDP</span>
+                    <span class="rule-port">7359</span>
+                  </div>
+                  <div class="mini-rule-row">
+                    <span class="rule-label">File Transfer</span>
+                    <span class="rule-meta">BOTH</span>
+                    <span class="rule-meta">TCP</span>
+                    <span class="rule-port">39662</span>
+                  </div>
+                </div>
+                <span class="game-meta">Click a template above to preview live rules applied with zero disconnect.</span>
+              </div>
+            </div>
+
+            <!-- GAMES PANE -->
+            <div class="gui-pane" data-gui-pane="games">
+              <div class="game-row">
+                <div>
+                  <div class="game-title">Lethal Company</div>
+                  <div class="game-meta">AppID 1966720 · Steam · Plugins/x86_64/steam_api64.dll</div>
+                </div>
+                <div class="game-pills">
+                  <span class="pill pill-green">WORKS</span>
+                  <span class="pill pill-white">PATCHED</span>
+                </div>
+              </div>
+              <div class="game-row">
+                <div>
+                  <div class="game-title">Ale &amp; Tale Tavern</div>
+                  <div class="game-meta">AppID 2683150 · Steam · Auto-Invite 3s / 5s × 3</div>
+                </div>
+                <div class="game-pills">
+                  <span class="pill pill-green">WORKS</span>
+                  <span class="pill pill-white">PATCHED</span>
+                </div>
+              </div>
+              <div class="game-row">
+                <div>
+                  <div class="game-title">Orcs Must Die! 3</div>
+                  <div class="game-meta">Epic / Standalone · EOSSDK Local Handler + osf-vlan</div>
+                </div>
+                <div class="game-pills">
+                  <span class="pill pill-green">VLAN READY</span>
+                  <span class="pill pill-white">10.66.0.1</span>
+                </div>
+              </div>
+              <div class="gui-bar">
+                <span class="game-meta">Steam Cloud import · Epic/Heroic/Custom scan · SHA-256 self-updater</span>
+                <span class="pill">VERIFIED</span>
+              </div>
+            </div>
+
+            <!-- NET PANE -->
+            <div class="gui-pane" data-gui-pane="net">
+              <div class="gui-box">
+                <div class="gui-box-title">
+                  <span>NETWORK DIAGNOSTICS (openspacefix diagnose)</span>
+                  <span class="status-green">OK</span>
+                </div>
+                <div class="kv-list">
+                  <div class="kv-row">
+                    <span class="kv-key">NAT TYPE</span>
+                    <span class="kv-val"><span class="status-green">Symmetric IPv4 (CGNAT) + IPv6 OK</span></span>
+                  </div>
+                  <div class="kv-row">
+                    <span class="kv-key">IPv6 DIRECT P2P</span>
+                    <span class="kv-val"><span class="status-green">READY ([2606:4700::42]:54321 · sticky over v4)</span></span>
+                  </div>
+                  <div class="kv-row">
+                    <span class="kv-key">SIGNALING</span>
+                    <span class="kv-val">Serverless mqtts:// + Dual-Stack STUN (OSFPv2)</span>
+                  </div>
+                  <div class="kv-row">
+                    <span class="kv-key">RELAY FALLBACK</span>
+                    <span class="kv-val">Optional self-hosted tls:// osf-relay (39660/tcp, 39661/udp)</span>
+                  </div>
+                  <div class="kv-row">
+                    <span class="kv-key">VLAN SERVICE</span>
+                    <span class="kv-val"><span class="status-green">On-demand GUI / Always-On --daemon (live .ini reload)</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gui-statusbar">
+            <span>MODE: AUTO | IPv6: ON | WRAPPERS: VERIFIED | TRAY: ALWAYS-ON</span>
+            <span>[CONSOLE]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE CAPABILITIES & VISUAL ARCHITECTURE -->
+    <section id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title"><span class="slash">//</span>CORE CAPABILITIES &amp; VISUAL ARCHITECTURE</h2>
+          <span class="section-meta">NEW IN OSF-VLAN, CORE, GUI &amp; NATIVE BRIDGE</span>
+        </div>
+
+        <div class="cap-grid">
+          <!-- 1. HOST-TO-LAN BRIDGE -->
+          <article class="cap-card">
+            <div class="cap-card-head">
+              <h3>Host-to-LAN Bridge (Exit Node)</h3>
+              <span class="pill pill-green">ZERO OS NAT</span>
+            </div>
+            <div class="cap-diagram">
+              <svg class="cap-svg" viewBox="0 0 520 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Host-to-LAN Bridge routing diagram">
+                <defs>
+                  <marker id="arr-green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0,0 L8,4 L0,8 Z" fill="#4cd964" />
+                  </marker>
+                  <marker id="arr-white" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0,0 L8,4 L0,8 Z" fill="#e6e6e6" />
+                  </marker>
+                </defs>
+                <!-- Remote Peer -->
+                <rect x="6" y="34" width="128" height="60" fill="#080808" stroke="#505050" stroke-width="1" />
+                <text x="70" y="57" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">REMOTE PEER</text>
+                <text x="70" y="75" fill="#8c8c8c" font-family="monospace" font-size="10" text-anchor="middle">10.66.0.2 (APPROVED)</text>
+                <!-- Arrow to Bridge -->
+                <line x1="134" y1="64" x2="188" y2="64" stroke="#4cd964" stroke-width="1.5" marker-end="url(#arr-green)" />
+                <text x="161" y="55" fill="#4cd964" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">OSFE</text>
+                <!-- Bridge Node -->
+                <rect x="190" y="24" width="144" height="80" fill="#0c1f10" stroke="#4cd964" stroke-width="1.2" />
+                <text x="262" y="48" fill="#4cd964" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">BRIDGE NODE</text>
+                <text x="262" y="65" fill="#e6e6e6" font-family="monospace" font-size="9.5" text-anchor="middle">10.66.0.1 · smoltcp</text>
+                <text x="262" y="80" fill="#8c8c8c" font-family="monospace" font-size="9" text-anchor="middle">TCP Proxy + UDP NAT</text>
+                <text x="262" y="94" fill="#8c8c8c" font-family="monospace" font-size="9" text-anchor="middle">Per-Peer Allowlist</text>
+                <!-- Branches -->
+                <path d="M334 48 L368 48 L368 32 L382 32" fill="none" stroke="#e6e6e6" stroke-width="1.2" marker-end="url(#arr-white)" />
+                <path d="M334 80 L368 80 L368 96 L382 96" fill="none" stroke="#4cd964" stroke-width="1.2" marker-end="url(#arr-green)" />
+                <!-- 127.0.0.1 target -->
+                <rect x="384" y="8" width="130" height="48" fill="#080808" stroke="#e6e6e6" stroke-width="1" />
+                <text x="449" y="28" fill="#ffffff" font-family="monospace" font-size="10" font-weight="700" text-anchor="middle">127.0.0.1:11434</text>
+                <text x="449" y="44" fill="#8c8c8c" font-family="monospace" font-size="9" text-anchor="middle">MAPPED VPORT ONLY</text>
+                <!-- LAN target -->
+                <rect x="384" y="72" width="130" height="48" fill="#080808" stroke="#4cd964" stroke-width="1" />
+                <text x="449" y="92" fill="#4cd964" font-family="monospace" font-size="10" font-weight="700" text-anchor="middle">192.168.1.50:445</text>
+                <text x="449" y="108" fill="#8c8c8c" font-family="monospace" font-size="9" text-anchor="middle">OPT-IN SPLIT-TUNNEL</text>
+              </svg>
+            </div>
+            <p class="cap-desc">
+              Expose explicitly allowlisted local services (Ollama, NAS SMB, Jellyfin, SSH) over
+              <code>osf-vlan</code> without installing OSF on the target device or forwarding router ports.
+            </p>
+            <ul class="cap-points">
+              <li>Disabled by default; inactive in <code>userspace_only</code> and unencrypted rooms.</li>
+              <li>Pure-Rust userspace <code>smoltcp</code> TCP proxy + Tokio UDP NAT (zero OS NAT).</li>
+              <li><code>127.0.0.1/32</code> is virtual-port-only (never routable as a split-tunnel CIDR); RFC1918 <code>/24..=/32</code> supports opt-in routes.</li>
+              <li>Signed <code>vlan_bridge_announce</code> with monotonic epoch replay protection &amp; live revocation.</li>
+            </ul>
+          </article>
+
+          <!-- 2. PER-ROOM FIREWALL & PORT RULES -->
+          <article class="cap-card">
+            <div class="cap-card-head">
+              <h3>Per-Room Firewall &amp; Port Rules</h3>
+              <span class="pill pill-white">LIVE UPDATEFILTER</span>
+            </div>
+            <div class="cap-diagram">
+              <div class="mini-rule-list">
+                <div class="mini-rule-row">
+                  <span class="rule-label">RULE LABEL</span>
+                  <span class="rule-meta">DIRECTION</span>
+                  <span class="rule-meta">PROTO</span>
+                  <span class="rule-meta">PORT / SCOPE</span>
+                </div>
+                <div class="mini-rule-row">
+                  <span class="rule-label">Valheim Server</span>
+                  <span class="rule-meta">BOTH</span>
+                  <span class="rule-meta">UDP</span>
+                  <span class="rule-port">2456-2458</span>
+                </div>
+                <div class="mini-rule-row">
+                  <span class="rule-label">Jellyfin Web</span>
+                  <span class="rule-meta">INBOUND</span>
+                  <span class="rule-meta">TCP</span>
+                  <span class="rule-port">8096 · ANY</span>
+                </div>
+                <div class="mini-rule-row">
+                  <span class="rule-label">Admin SSH</span>
+                  <span class="rule-meta">INBOUND</span>
+                  <span class="rule-meta">TCP</span>
+                  <span class="rule-port">22 · KEY</span>
+                </div>
+              </div>
+              <div class="tpl-pill-row">
+                <span class="pill">Minecraft</span>
+                <span class="pill">Terraria</span>
+                <span class="pill">Factorio</span>
+                <span class="pill">Valheim</span>
+                <span class="pill">Ollama</span>
+                <span class="pill">SSH / RDP</span>
+                <span class="pill">Jellyfin</span>
+                <span class="pill pill-green">File Transfer Only</span>
+              </div>
+            </div>
+            <p class="cap-desc">
+              Visual per-room rule editor and reusable custom profile switcher in
+              <code>openspacefix-gui</code> backed by live IPC <code>UpdateFilter</code>.
+            </p>
+            <ul class="cap-points">
+              <li>Scope by direction (<code>Inbound</code> / <code>Outbound</code> / <code>Both</code>), protocol (<code>TCP</code> / <code>UDP</code> / <code>Both</code>), port or range.</li>
+              <li>Restrict rules to any peer, a specific virtual IP, or an Ed25519 peer public key.</li>
+              <li>Save and share named custom firewall profiles across Permanent Rooms without restarting VLAN.</li>
+            </ul>
+          </article>
+
+          <!-- 3. ALWAYS-ON HEADLESS DAEMON & TRAY AUTOSTART -->
+          <article class="cap-card">
+            <div class="cap-card-head">
+              <h3>Always-On Daemon &amp; Tray Autostart</h3>
+              <span class="pill pill-orange">HOT-RELOAD</span>
+            </div>
+            <div class="cap-diagram">
+              <svg class="cap-svg" viewBox="0 0 520 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Always-On headless daemon and hot-reload pipeline">
+                <defs>
+                  <marker id="arr-orange" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0,0 L8,4 L0,8 Z" fill="#ffa532" />
+                  </marker>
+                </defs>
+                <!-- OS Boot -->
+                <rect x="6" y="34" width="110" height="60" fill="#080808" stroke="#505050" stroke-width="1" />
+                <text x="61" y="57" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700" text-anchor="middle">OS BOOT</text>
+                <text x="61" y="74" fill="#8c8c8c" font-family="monospace" font-size="9" text-anchor="middle">systemd / Win SCM</text>
+                <text x="61" y="86" fill="#8c8c8c" font-family="monospace" font-size="9" text-anchor="middle">or GUI --tray</text>
+                <line x1="116" y1="64" x2="146" y2="64" stroke="#4cd964" stroke-width="1.5" marker-end="url(#arr-green)" />
+                <!-- Supervisor -->
+                <rect x="148" y="24" width="150" height="80" fill="#080808" stroke="#ffffff" stroke-width="1.2" />
+                <text x="223" y="48" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700" text-anchor="middle">SUPERVISOR</text>
+                <text x="223" y="65" fill="#4cd964" font-family="monospace" font-size="9.5" text-anchor="middle">Up to 8 Rooms</text>
+                <text x="223" y="80" fill="#8c8c8c" font-family="monospace" font-size="9" text-anchor="middle">2s–30s Backoff</text>
+                <text x="223" y="94" fill="#8c8c8c" font-family="monospace" font-size="9" text-anchor="middle">2s Poll + SIGHUP</text>
+                <!-- Live branch -->
+                <path d="M298 48 L328 48 L328 32 L346 32" fill="none" stroke="#4cd964" stroke-width="1.4" marker-end="url(#arr-green)" />
+                <rect x="348" y="8" width="166" height="48" fill="#0c1f10" stroke="#4cd964" stroke-width="1" />
+                <text x="431" y="27" fill="#4cd964" font-family="monospace" font-size="10" font-weight="700" text-anchor="middle">ZERO DISCONNECT</text>
+                <text x="431" y="42" fill="#e6e6e6" font-family="monospace" font-size="8.8" text-anchor="middle">FW · Bridge · Keys · Co-Hosts</text>
+                <!-- Scoped restart branch -->
+                <path d="M298 80 L328 80 L328 96 L346 96" fill="none" stroke="#ffa532" stroke-width="1.4" marker-end="url(#arr-orange)" />
+                <rect x="348" y="72" width="166" height="48" fill="#241808" stroke="#ffa532" stroke-width="1" />
+                <text x="431" y="91" fill="#ffa532" font-family="monospace" font-size="10" font-weight="700" text-anchor="middle">SCOPED RESTART</text>
+                <text x="431" y="106" fill="#e6e6e6" font-family="monospace" font-size="8.8" text-anchor="middle">Room · Relay · Add/Remove .ini</text>
+              </svg>
+            </div>
+            <p class="cap-desc">
+              Keep Permanent Rooms online 24/7 on home servers, Raspberry Pi / ARM64 boxes, or
+              silently in the desktop tray without keeping the game launcher open.
+            </p>
+            <ul class="cap-points">
+              <li>Native Linux <code>systemd</code> (<code>StateDirectory=openspacefix</code> + <code>SIGHUP</code>) &amp; native Windows SCM (<code>--service --config-dir</code>).</li>
+              <li>Auto-allocates unique <code>/24</code> subnets and adapter names across up to 8 concurrent rooms.</li>
+              <li>1-click <code>[EXPORT HEADLESS .INI...]</code> omits Windows DPAPI passphrases by default for cross-OS portability.</li>
+              <li>Invalid <code>.ini</code> edits are rejected cleanly while keeping the last valid config running.</li>
+            </ul>
+          </article>
+
+          <!-- 4. DUAL-STACK IPV6 DIRECT P2P -->
+          <article class="cap-card">
+            <div class="cap-card-head">
+              <h3>Dual-Stack IPv6 Direct P2P</h3>
+              <span class="pill pill-green">CGNAT BYPASS</span>
+            </div>
+            <div class="cap-diagram">
+              <svg class="cap-svg" viewBox="0 0 520 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual-stack IPv6 direct P2P CGNAT bypass diagram">
+                <!-- Peer A -->
+                <rect x="6" y="34" width="136" height="60" fill="#080808" stroke="#505050" stroke-width="1" />
+                <text x="74" y="55" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700" text-anchor="middle">PEER A (CGNAT)</text>
+                <text x="74" y="71" fill="#ffa532" font-family="monospace" font-size="9" text-anchor="middle">IPv4: Symmetric NAT</text>
+                <text x="74" y="85" fill="#4cd964" font-family="monospace" font-size="9" text-anchor="middle">IPv6: 2606:4700::a</text>
+                <!-- Direct IPv6 line to Peer B -->
+                <line x1="142" y1="48" x2="364" y2="30" stroke="#4cd964" stroke-width="2" marker-end="url(#arr-green)" />
+                <rect x="190" y="12" width="136" height="19" fill="#0c1f10" stroke="#4cd964" stroke-width="0.9" />
+                <text x="258" y="25" fill="#4cd964" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">IPv6 DIRECT · 14ms</text>
+                <!-- Fallback dashed line to Relay -->
+                <path d="M142 74 L214 96" fill="none" stroke="#8c8c8c" stroke-width="1.1" stroke-dasharray="4 3" />
+                <rect x="216" y="80" width="90" height="36" fill="#080808" stroke="#ffa532" stroke-width="1" />
+                <text x="261" y="96" fill="#ffa532" font-family="monospace" font-size="9.5" font-weight="700" text-anchor="middle">osf-relay</text>
+                <text x="261" y="108" fill="#8c8c8c" font-family="monospace" font-size="8.5" text-anchor="middle">IPv4 FALLBACK</text>
+                <path d="M306 96 L364 96" fill="none" stroke="#ffa532" stroke-width="1.2" marker-end="url(#arr-orange)" />
+                <!-- Peer B -->
+                <rect x="366" y="8" width="148" height="48" fill="#0c1f10" stroke="#4cd964" stroke-width="1" />
+                <text x="440" y="28" fill="#4cd964" font-family="monospace" font-size="10" font-weight="700" text-anchor="middle">PEER B (DUAL-STACK)</text>
+                <text x="440" y="43" fill="#8c8c8c" font-family="monospace" font-size="9" text-anchor="middle">NO RELAY NEEDED</text>
+                <!-- Peer C -->
+                <rect x="366" y="72" width="148" height="48" fill="#080808" stroke="#505050" stroke-width="1" />
+                <text x="440" y="92" fill="#e6e6e6" font-family="monospace" font-size="10" font-weight="700" text-anchor="middle">PEER C (IPv4 ONLY)</text>
+                <text x="440" y="107" fill="#8c8c8c" font-family="monospace" font-size="9" text-anchor="middle">MIXED ROOM WORKS</text>
+              </svg>
+            </div>
+            <p class="cap-desc">
+              Dedicated <code>IPV6_V6ONLY</code> UDP socket paired with IPv4 across <code>osf-core</code>,
+              <code>osf-vlan</code>, and the C++ Steamworks WAN bridge.
+            </p>
+            <ul class="cap-points">
+              <li>Races <code>OSFPv2</code> punch probes on both families per peer — mixed IPv4 + IPv6 rooms work seamlessly.</li>
+              <li>Sticky IPv6 preference (<code>6s</code> grace) upgrades v4 → v6 immediately without flapping.</li>
+              <li>Rejects loopback, link-local, multicast, IPv4-mapped (<code>::ffff:</code>), and deprecated (<code>::/96</code>) addresses.</li>
+              <li>On by default; opt out via GUI checkbox, <code>EnableIpv6=false</code>, <code>enable_ipv6 = false</code>, or <code>--disable-ipv6</code>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULES -->
+    <section id="modules">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title"><span class="slash">//</span>ARCHITECTURE &amp; MODULES</h2>
+          <span class="section-meta">RUST WORKSPACE + C++17 NATIVE WRAPPER</span>
+        </div>
+
+        <div class="modules-grid">
+          <article class="module-card">
+            <div class="module-card-head">
+              <h3 class="module-name">openspacefix-gui</h3>
+              <span class="pill pill-white">RUST · EGUI</span>
+            </div>
+            <p class="module-desc">
+              Single portable desktop binary with zero installer or WebView runtime. Manages Quick &amp;
+              Permanent rooms, <code>osf://</code> invites, LAN Bridge &amp; Firewall rule modals,
+              NO-TUN E2EE file/folder transfers with FastCDC diff sync, Steam/Epic/Heroic/custom
+              scanning, and SHA-256 self-updates.
+            </p>
+            <div class="module-tags">
+              <span class="pill">UNPRIVILEGED</span>
+              <span class="pill">DIFF SYNC</span>
+              <span class="pill">SELF-UPDATE</span>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card-head">
+              <h3 class="module-name">osf-vlan</h3>
+              <span class="pill pill-green">TUN / DAEMON</span>
+            </div>
+            <p class="module-desc">
+              Zero-account Virtual IPv4 LAN (<code>10.66.0.0/24</code>) for LAN-only games, dedicated
+              servers, and local services. Adds userspace Host-to-LAN Bridge, per-room firewall rules,
+              dual-stack IPv6 P2P, and multi-room <code>--daemon</code> / Windows SCM <code>--service</code>
+              with live <code>.ini</code> hot-reload.
+            </p>
+            <div class="module-tags">
+              <span class="pill">LAN BRIDGE</span>
+              <span class="pill">HOT-RELOAD</span>
+              <span class="pill">IPv6 P2P</span>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card-head">
+              <h3 class="module-name">steam_api Wrapper</h3>
+              <span class="pill">C++17 · ABI</span>
+            </div>
+            <p class="module-desc">
+              Drop-in <code>steam_api64.dll</code>, 32-bit <code>steam_api.dll</code>, and Linux
+              <code>libsteam_api.so</code> built on <code>gbe_fork</code> +
+              <code>GameNetworkingSockets</code>. Includes dual-stack IPv6 UDP hole-punching,
+              <code>AutoInviteScheduler</code> delay/retry timing, live room hot-reload, and Proton support.
+            </p>
+            <div class="module-tags">
+              <span class="pill">WIN64 / WIN32</span>
+              <span class="pill">AUTO-INVITE</span>
+              <span class="pill">IPv6 UDP</span>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card-head">
+              <h3 class="module-name">osf-relay</h3>
+              <span class="pill pill-orange">SELF-HOST</span>
+            </div>
+            <p class="module-desc">
+              Hardened Tokio signaling server (TCP/TLS <code>39660</code>) and authenticated UDP v3
+              relay (UDP <code>39661</code>) with replay protection, per-room quotas, and
+              <code>owner_pubkey</code> reservation checks. Ships for Linux x86_64 &amp; ARM64.
+            </p>
+            <div class="module-tags">
+              <span class="pill">TLS PINNING</span>
+              <span class="pill">UDP V3 AUTH</span>
+              <span class="pill">X86_64 / ARM64</span>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card-head">
+              <h3 class="module-name">openspacefix CLI</h3>
+              <span class="pill">HEADLESS</span>
+            </div>
+            <p class="module-desc">
+              Full CLI for patching (including auto-invite timing flags), unpatching, dual-stack
+              IPv4/IPv6 STUN diagnostics, relay benchmarking, service management, and Heroic / Lutris
+              launcher export.
+            </p>
+            <div class="module-tags">
+              <span class="pill">DIAGNOSE v6</span>
+              <span class="pill">BENCHMARK</span>
+              <span class="pill">EXPORT-HEROIC</span>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card-head">
+              <h3 class="module-name">osf-core</h3>
+              <span class="pill">LIBRARY</span>
+            </div>
+            <p class="module-desc">
+              Shared Rust core handling <code>openspacefix.ini</code>, Argon2id room keys,
+              <code>mqtts://</code> TLS pinning, IPv6 STUN &amp; candidate validation, wrapper SHA-256
+              verification, Epic/Heroic/Custom discovery, and reversible DLL/handler backups.
+            </p>
+            <div class="module-tags">
+              <span class="pill">ARGON2ID</span>
+              <span class="pill">SHA-256</span>
+              <span class="pill">SAFE REVERT</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSPORT & SECURITY -->
+    <section id="transport">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title"><span class="slash">//</span>TRANSPORT CASCADE &amp; SECURITY MODEL</h2>
+          <span class="section-meta">AUTO-NEGOTIATION · ZERO TRUST OPEN ROOMS</span>
+        </div>
+
+        <div class="cascade-bar" aria-label="Transport auto-negotiation cascade">
+          <div class="cascade-step">
+            <div class="cascade-step-head">
+              <h3>1. Local LAN</h3>
+              <span class="pill pill-green">PRIORITY 1</span>
+            </div>
+            <p>Zero-hop local discovery on the same subnet when players share a local network.</p>
+          </div>
+
+          <div class="cascade-arrow" aria-hidden="true">→</div>
+
+          <div class="cascade-step">
+            <div class="cascade-step-head">
+              <h3>2. IPv6 / IPv4 STUN P2P</h3>
+              <span class="pill pill-green">PRIORITY 2</span>
+            </div>
+            <p>Serverless <code>mqtts://</code> rendezvous + dual-stack STUN hole-punching (<code>OSFPv2</code> return-routability + sticky IPv6 CGNAT bypass).</p>
+          </div>
+
+          <div class="cascade-arrow" aria-hidden="true">→</div>
+
+          <div class="cascade-step">
+            <div class="cascade-step-head">
+              <h3>3. Self-Hosted Relay</h3>
+              <span class="pill pill-orange">FALLBACK</span>
+            </div>
+            <p>Automatic fallback to your own authenticated <code>osf-relay</code> (UDP v3) for IPv4-only Symmetric NAT peers, or Steam SDR mode.</p>
+          </div>
+        </div>
+
+        <div class="security-grid">
+          <div class="panel security-panel">
+            <h3>Room Cryptography &amp; Access Control</h3>
+            <div class="kv-list">
+              <div class="kv-row">
+                <span class="kv-key">PACKET E2EE</span>
+                <span class="kv-val">ChaCha20-Poly1305 AEAD across VLAN packets, transfers, and bridges; Argon2id / PBKDF2 passphrase derivation.</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">PEER IDENTITY</span>
+                <span class="kv-val">Ed25519 public keys with local Address Book nicknames, co-host priority list, and live per-key revocation.</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">NO IP LEAKS</span>
+                <span class="kv-val">Open rooms enforce mandatory Manual Host Approval before sharing v4/v6 endpoints; <code>osf://join/&lt;CODE&gt;?owner=...</code> binds ownership.</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">FIREWALL &amp; BRIDGE</span>
+                <span class="kv-val">Per-room allowlists and userspace <code>smoltcp</code> bridge proxy; <code>127.0.0.1</code> is virtual-port-only and never routable.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel security-panel">
+            <h3>Unprivileged GUI, Services &amp; Hardening</h3>
+            <div class="kv-list">
+              <div class="kv-row">
+                <span class="kv-key">GUI PRIVILEGES</span>
+                <span class="kv-val"><code>openspacefix-gui</code> always runs as a normal unprivileged user — never Administrator or root.</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">WINDOWS SERVICE</span>
+                <span class="kv-val">On-demand <code>OpenSpaceFixVlan</code> (Manual startup, IPC v4 Named Pipe SDDL, idle auto-stop) or headless <code>--service --config-dir</code>.</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">LINUX HELPER</span>
+                <span class="kv-val">Scoped <code>CAP_NET_ADMIN</code> stdio helper, or hardened <code>systemd</code> daemon (<code>StateDirectory=openspacefix</code>, <code>SIGHUP</code>).</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">SIGNALING &amp; RELAY</span>
+                <span class="kv-val">TLS required for non-loopback endpoints (<code>mqtts://</code> / <code>tls://?pin=&lt;sha256&gt;</code>) + UDP relay v3 HMAC &amp; replay window.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK START & USE CASES -->
+    <section id="quickstart">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title"><span class="slash">//</span>QUICK START &amp; USE CASES</h2>
+          <span class="section-meta">GUI OR CLI · ZERO ACCOUNTS REQUIRED</span>
+        </div>
+
+        <div class="tabs-header" role="tablist" aria-label="Quick start scenarios">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-qs-tab="steam">STEAMWORKS CO-OP</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-qs-tab="minecraft">MINECRAFT LAN</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-qs-tab="ollama">LAN BRIDGE &amp; OLLAMA</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-qs-tab="daemon">ALWAYS-ON DAEMON</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-qs-tab="relay">SELF-HOST RELAY</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-qs-tab="linux">LINUX / PROTON</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-qs-tab="ipv6">IPV6 &amp; DIAGNOSE</button>
+        </div>
+
+        <!-- STEAMWORKS -->
+        <div class="tab-panel active" data-qs-pane="steam">
+          <p class="tab-intro">
+            Patch a Steamworks P2P game directory (including nested Unity <code>Plugins/x86_64/</code>),
+            optionally tune early-session auto-invite timing for slow-initializing lobbies, and revert cleanly anytime.
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>POWERSHELL / BASH</span>
+              <button type="button" class="btn btn-sm copy-btn" data-copy-target="code-steam">[COPY]</button>
+            </div>
+            <pre id="code-steam"><span class="code-comment"># 1. Check your IPv4 NAT / CGNAT &amp; IPv6 readiness</span>
+openspacefix diagnose
+
+<span class="code-comment"># 2. Patch a game directory (backs up original steam_api64.dll automatically)</span>
+openspacefix patch "C:\Games\MyCoopGame" --appid 1966720 --name "Lethal Company" --player-name Alice --mode auto
+
+<span class="code-comment"># Optional: delay/retry auto-invites for slow lobbies (e.g. Ale &amp; Tale Tavern)</span>
+<span class="code-comment"># --auto-invite-delay-ms 3000 --auto-invite-retry-cooldown-ms 5000 --auto-invite-max-retries 3</span>
+
+<span class="code-comment"># 3. Host or join a room (peers appear in your in-game Steam Friends list)</span>
+openspacefix create-room --game-dir "C:\Games\MyCoopGame"
+openspacefix join-room A3F91C --game-dir "C:\Games\MyCoopGame"
+
+<span class="code-comment"># 4. Restore original untouched game files whenever you want</span>
+openspacefix unpatch "C:\Games\MyCoopGame"</pre>
+          </div>
+        </div>
+
+        <!-- MINECRAFT -->
+        <div class="tab-panel" data-qs-pane="minecraft">
+          <p class="tab-intro">
+            Play Minecraft "Open to LAN" over the internet without port forwarding. The
+            <code>minecraft</code> preset bridges LAN multicast (<code>224.0.2.60:4445</code>) over
+            your encrypted <code>10.66.0.0/24</code> virtual subnet.
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>BOTH PLAYERS (OR TOGGLE VIRTUAL LAN IN OPENSPACEFIX-GUI)</span>
+              <button type="button" class="btn btn-sm copy-btn" data-copy-target="code-mc">[COPY]</button>
+            </div>
+            <pre id="code-mc"><span class="code-comment"># Serverless P2P (IPv6 + IPv4 STUN, no relay required)</span>
+osf-vlan --room A3F91C --signal public --preset minecraft
+
+<span class="code-comment"># Or with a self-hosted osf-relay fallback for IPv4-only CGNAT peers</span>
+osf-vlan --room A3F91C --signal tls://&lt;RELAY_HOST&gt;:39660 --relay &lt;RELAY_IP&gt;:39661 --preset minecraft</pre>
+          </div>
+        </div>
+
+        <!-- LAN BRIDGE & OLLAMA -->
+        <div class="tab-panel" data-qs-pane="ollama">
+          <p class="tab-intro">
+            Expose a local Ollama server (<code>127.0.0.1:11434</code>, without changing
+            <code>OLLAMA_HOST</code>) or a home LAN device like a NAS (<code>192.168.1.50:445</code>)
+            strictly to approved peers via the userspace Host-to-LAN Bridge.
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>BRIDGE NODE &amp; APPROVED PEER</span>
+              <button type="button" class="btn btn-sm copy-btn" data-copy-target="code-ollama">[COPY]</button>
+            </div>
+            <pre id="code-ollama"><span class="code-comment"># Rule format: label|cidr|tcp/udp/both|port[-end]|vport/none|any/pk1,pk2</span>
+osf-vlan --room HOMELAB2026ABCDEF --signal public \
+  --passphrase "strong-room-secret" \
+  --bridge-rule "Ollama|127.0.0.1|tcp|11434|11434|any" \
+  --bridge-rule "Home NAS|192.168.1.50|tcp|445|445|&lt;BOB_PUBKEY_HEX&gt;"
+
+<span class="code-comment"># Approved peer queries Ollama via the bridge node's virtual IP</span>
+curl http://10.66.0.1:11434/api/tags</pre>
+          </div>
+        </div>
+
+        <!-- ALWAYS-ON DAEMON -->
+        <div class="tab-panel" data-qs-pane="daemon">
+          <p class="tab-intro">
+            Keep up to 8 Permanent Rooms online 24/7 on a server or Raspberry Pi with automatic
+            exponential-backoff reconnect and live <code>.ini</code> hot-reload (2s poll + <code>SIGHUP</code>).
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>LINUX SYSTEMD / WINDOWS SCM SERVICE</span>
+              <button type="button" class="btn btn-sm copy-btn" data-copy-target="code-daemon">[COPY]</button>
+            </div>
+            <pre id="code-daemon"><span class="code-comment"># Linux: run multi-room headless daemon directly</span>
+osf-vlan --daemon --config-dir /etc/openspacefix/rooms.d
+
+<span class="code-comment"># Linux: install systemd unit (persists identity.key in /var/lib/openspacefix)</span>
+sudo cp deploy/osf-vlan.service /etc/systemd/system/
+sudo systemctl enable --now osf-vlan
+sudo systemctl reload osf-vlan   <span class="code-comment"># immediate SIGHUP hot-reload</span>
+
+<span class="code-comment"># Windows (Admin PowerShell): native SCM headless service</span>
+.\deploy\install-osf-vlan-service.ps1 -BinPath .\osf-vlan.exe -ConfigDir C:\ProgramData\OpenSpaceFix\rooms.d</pre>
+          </div>
+        </div>
+
+        <!-- RELAY -->
+        <div class="tab-panel" data-qs-pane="relay">
+          <p class="tab-intro">
+            Deploy your own community <code>osf-relay</code> on any small VPS (x86_64 or ARM64) for
+            Symmetric NAT / CGNAT fallback. Requires only ports <code>39660/tcp</code> and
+            <code>39661/udp</code>.
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>LINUX VPS (DOCKER COMPOSE + TLS PINNING)</span>
+              <button type="button" class="btn btn-sm copy-btn" data-copy-target="code-relay">[COPY]</button>
+            </div>
+            <pre id="code-relay"><span class="code-comment"># Open signaling (TCP/TLS) and relay (UDP v3) ports</span>
+sudo ufw allow 39660/tcp
+sudo ufw allow 39661/udp
+
+<span class="code-comment"># Launch osf-relay via Docker Compose</span>
+docker compose -f deploy/docker-compose.yml up -d --build
+
+<span class="code-comment"># Connect with pinned TLS certificate (recommended for private servers)</span>
+osf-vlan --room A3F91C --signal tls://&lt;VPS_HOST&gt;:39660?pin=&lt;64_HEX_SHA256&gt; --relay &lt;VPS_IP&gt;:39661
+
+<span class="code-comment"># Benchmark relay latency between two machines</span>
+openspacefix benchmark --room ABC123 --relay &lt;VPS_HOST&gt;:39661 --count 50</pre>
+          </div>
+        </div>
+
+        <!-- LINUX / PROTON -->
+        <div class="tab-panel" data-qs-pane="linux">
+          <p class="tab-intro">
+            The Linux release tarball bundles both native <code>libsteam_api.so</code> and Windows
+            Proton DLLs, plus <code>openspacefix-heroic.sh</code> for automatic
+            <code>WINEDLLOVERRIDES</code> and live VLAN IP token injection.
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>LINUX / STEAM DECK / HEROIC / LUTRIS</span>
+              <button type="button" class="btn btn-sm copy-btn" data-copy-target="code-linux">[COPY]</button>
+            </div>
+            <pre id="code-linux"><span class="code-comment"># Optional: install root-owned CAP_NET_ADMIN helper (keeps openspacefix-gui unprivileged)</span>
+sudo install -D -m 0755 -o root -g root ./osf-vlan /usr/local/lib/openspacefix/osf-vlan
+sudo setcap cap_net_admin+ep /usr/local/lib/openspacefix/osf-vlan
+
+<span class="code-comment"># Register a patched game in Heroic or Lutris with WINEDLLOVERRIDES pre-set</span>
+./openspacefix export-heroic "/path/to/GameDir"
+./openspacefix export-lutris "/path/to/GameDir"</pre>
+          </div>
+        </div>
+
+        <!-- IPV6 & DIAGNOSTICS -->
+        <div class="tab-panel" data-qs-pane="ipv6">
+          <p class="tab-intro">
+            IPv6 Direct P2P is enabled by default across <code>osf-vlan</code> and the Steamworks
+            bridge so dual-stack peers behind IPv4 CGNAT connect directly with zero relay.
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>DIAGNOSTICS &amp; OPT-OUT</span>
+              <button type="button" class="btn btn-sm copy-btn" data-copy-target="code-ipv6">[COPY]</button>
+            </div>
+            <pre id="code-ipv6"><span class="code-comment"># Check IPv4 NAT type, CGNAT status, and public IPv6 STUN endpoints</span>
+openspacefix diagnose
+
+<span class="code-comment"># Force IPv4-only on osf-vlan (or set enable_ipv6 = false in osf-vlan.ini)</span>
+osf-vlan --room A3F91C --signal public --disable-ipv6
+
+<span class="code-comment"># Force IPv4-only for a patched Steamworks game (openspacefix.ini)</span>
+EnableIpv6=false</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section id="compare">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title"><span class="slash">//</span>HOW IT COMPARES</h2>
+          <span class="section-meta">OPENSPACEFIX / OSF-VLAN VS. VIRTUAL LAN TOOLS</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th class="col-osf">OpenSpaceFix / osf-vlan</th>
+                <th>ZeroTier</th>
+                <th>Tailscale</th>
+                <th>Hamachi</th>
+                <th>Radmin VPN</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Open Source</td>
+                <td class="col-osf"><span class="cmp-yes">Yes (LGPL-3.0+)</span></td>
+                <td><span class="cmp-partial">Partial (BSL)</span></td>
+                <td><span class="cmp-partial">Client only</span></td>
+                <td><span class="cmp-no">No</span></td>
+                <td><span class="cmp-no">No</span></td>
+              </tr>
+              <tr>
+                <td>Portable (No Installer)</td>
+                <td class="col-osf"><span class="cmp-yes">Yes (single binary)</span></td>
+                <td><span class="cmp-no">Installer / daemon</span></td>
+                <td><span class="cmp-no">Installer / daemon</span></td>
+                <td><span class="cmp-no">Installer / daemon</span></td>
+                <td><span class="cmp-no">Installer / daemon</span></td>
+              </tr>
+              <tr>
+                <td>Account Required</td>
+                <td class="col-osf"><span class="cmp-yes">No (room code)</span></td>
+                <td><span class="cmp-no">Yes</span></td>
+                <td><span class="cmp-no">Yes</span></td>
+                <td><span class="cmp-no">Yes</span></td>
+                <td><span class="cmp-yes">No</span></td>
+              </tr>
+              <tr>
+                <td>Self-Hosted Relay</td>
+                <td class="col-osf"><span class="cmp-yes">Yes (osf-relay)</span></td>
+                <td>Moon / Custom</td>
+                <td>Headscale</td>
+                <td><span class="cmp-no">No</span></td>
+                <td><span class="cmp-no">No</span></td>
+              </tr>
+              <tr>
+                <td>IPv6 Direct P2P (CGNAT Bypass)</td>
+                <td class="col-osf"><span class="cmp-yes">Yes (v6+v4 race)</span></td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td><span class="cmp-partial">Limited</span></td>
+                <td><span class="cmp-no">No</span></td>
+              </tr>
+              <tr>
+                <td>Host-to-LAN Bridge</td>
+                <td class="col-osf"><span class="cmp-yes">Yes (zero OS NAT)</span></td>
+                <td>Subnet router</td>
+                <td>Subnet router</td>
+                <td>Gateway</td>
+                <td><span class="cmp-no">No</span></td>
+              </tr>
+              <tr>
+                <td>Per-Room Firewall Rules</td>
+                <td class="col-osf"><span class="cmp-yes">Yes (8 templates + live)</span></td>
+                <td>Flow rules</td>
+                <td>ACLs</td>
+                <td><span class="cmp-no">No</span></td>
+                <td><span class="cmp-no">No</span></td>
+              </tr>
+              <tr>
+                <td>Headless Daemon + Hot-Reload</td>
+                <td class="col-osf"><span class="cmp-yes">Yes (systemd / Win SCM)</span></td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td><span class="cmp-partial">Service</span></td>
+                <td><span class="cmp-no">No</span></td>
+              </tr>
+              <tr>
+                <td>LAN Broadcast / Multicast</td>
+                <td class="col-osf"><span class="cmp-yes">Yes (Minecraft LAN, etc.)</span></td>
+                <td>Yes</td>
+                <td><span class="cmp-no">No</span></td>
+                <td>Yes</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td>Steamworks DLL Wrapper</td>
+                <td class="col-osf"><span class="cmp-yes">Yes (built-in)</span></td>
+                <td><span class="cmp-no">No</span></td>
+                <td><span class="cmp-no">No</span></td>
+                <td><span class="cmp-no">No</span></td>
+                <td><span class="cmp-no">No</span></td>
+              </tr>
+              <tr>
+                <td>Built-In E2EE File Transfer</td>
+                <td class="col-osf"><span class="cmp-yes">Yes (NO-TUN + diff sync)</span></td>
+                <td><span class="cmp-no">No</span></td>
+                <td>Taildrop</td>
+                <td><span class="cmp-no">No</span></td>
+                <td><span class="cmp-no">No</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCUMENTATION HUB -->
+    <section id="docs">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title"><span class="slash">//</span>DOCUMENTATION &amp; GUIDES</h2>
+          <span class="section-meta">TECHNICAL REFERENCES IN REPOSITORY DOCS/</span>
+        </div>
+
+        <div class="docs-grid">
+          <a
+            class="doc-card"
+            href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/VIRTUAL_LAN.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="doc-card-head">
+              <span class="doc-file">VIRTUAL_LAN.md</span>
+              <span class="pill pill-green">GUIDE</span>
+            </div>
+            <p class="doc-desc">
+              Complete guide for <code>osf-vlan</code>, presets, Host-to-LAN Bridge, IPv6 Direct P2P,
+              Always-On daemon/tray autostart, live <code>.ini</code> hot-reload, and service cleanup.
+            </p>
+            <span class="doc-cta">[OPEN DOC] →</span>
+          </a>
+
+          <a
+            class="doc-card"
+            href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/RELAY_HOSTING.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="doc-card-head">
+              <span class="doc-file">RELAY_HOSTING.md</span>
+              <span class="pill pill-orange">SELF-HOST</span>
+            </div>
+            <p class="doc-desc">
+              Deploy <code>osf-relay</code> on any Linux VPS or Raspberry Pi with Docker Compose,
+              <code>systemd</code>, TLS certificate pinning, firewall ports, and rate limits.
+            </p>
+            <span class="doc-cta">[OPEN DOC] →</span>
+          </a>
+
+          <a
+            class="doc-card"
+            href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/RELAY_AND_SIGNALING.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="doc-card-head">
+              <span class="doc-file">RELAY_AND_SIGNALING.md</span>
+              <span class="pill">PROTOCOL</span>
+            </div>
+            <p class="doc-desc">
+              Wire protocol specification for <code>OSFE</code>, <code>OSFPv2</code> punch probes,
+              UDP relay v3 HMAC authentication, replay windows, and MQTT rendezvous.
+            </p>
+            <span class="doc-cta">[OPEN DOC] →</span>
+          </a>
+
+          <a
+            class="doc-card"
+            href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/ARCHITECTURE.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="doc-card-head">
+              <span class="doc-file">ARCHITECTURE.md</span>
+              <span class="pill">DESIGN</span>
+            </div>
+            <p class="doc-desc">
+              How the Rust crates (<code>osf-core</code>, <code>osf-vlan</code>, <code>osf-relay</code>,
+              <code>osf-cli</code>, <code>osf-gui</code>) integrate with the C++17 native bridge.
+            </p>
+            <span class="doc-cta">[OPEN DOC] →</span>
+          </a>
+
+          <a
+            class="doc-card"
+            href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/GBE_INTEGRATION.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="doc-card-head">
+              <span class="doc-file">GBE_INTEGRATION.md</span>
+              <span class="pill">C++17</span>
+            </div>
+            <p class="doc-desc">
+              How <code>gbe_fork</code> hooks into <code>osf_wan_bridge.cpp</code> and how to build
+              <code>steam_api64.dll</code> / <code>steam_api.dll</code> with <code>tools/build_gbe.py</code>.
+            </p>
+            <span class="doc-cta">[OPEN DOC] →</span>
+          </a>
+
+          <a
+            class="doc-card"
+            href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/VERIFICATION.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="doc-card-head">
+              <span class="doc-file">VERIFICATION.md</span>
+              <span class="pill pill-white">SECURITY</span>
+            </div>
+            <p class="doc-desc">
+              Wrapper SHA-256 verification, Authenticode checks, pre-patch anti-cheat/DRM warnings,
+              and safe backup/revert workflows.
+            </p>
+            <span class="doc-cta">[OPEN DOC] →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOADS -->
+    <section id="download">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title"><span class="slash">//</span>DOWNLOADS &amp; RELEASES</h2>
+          <span class="section-meta" id="os-detect-label">GITHUB RELEASES · SHA-256 VERIFIED</span>
+        </div>
+
+        <div class="release-banner">
+          <div>
+            <span class="status-indicator status-green">
+              <span class="status-dot"></span><span id="release-tag-text">LATEST RELEASE</span>
+            </span>
+            <span class="section-meta" id="release-date-text" style="margin-left: 10px;">
+              Direct binaries built via GitHub Actions CI · In-app SHA-256 self-updater
+            </span>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a
+              class="btn btn-sm"
+              href="https://github.com/Omjihn/OpenSpaceFix/releases/latest/download/wrappers.sha256"
+            >[WRAPPERS.SHA256]</a>
+            <a
+              class="btn btn-sm"
+              href="https://github.com/Omjihn/OpenSpaceFix/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+            >[ALL RELEASES]</a>
+          </div>
+        </div>
+
+        <div class="downloads-grid">
+          <article class="dl-card" data-os-card="windows">
+            <div class="dl-card-head">
+              <h3>Windows x86_64</h3>
+              <span class="pill" data-os-badge="windows">PORTABLE ZIP</span>
+            </div>
+            <ul class="dl-list">
+              <li><code>openspacefix-gui.exe</code> (with SHA-256 self-updater) &amp; <code>openspacefix.exe</code></li>
+              <li><code>osf-vlan.exe</code> (IPC v4 + headless <code>--service</code>) + signed <code>wintun.dll</code></li>
+              <li>64-bit &amp; 32-bit <code>steam_api</code> DLLs (IPv6 P2P + Auto-Invite timing)</li>
+            </ul>
+            <div class="dl-links">
+              <a
+                class="btn btn-primary"
+                href="https://github.com/Omjihn/OpenSpaceFix/releases/latest/download/openspacefix-windows-x86_64.zip"
+              >
+                <span>[FULL BUNDLE]</span>
+                <span class="dl-filename">.zip</span>
+              </a>
+              <a
+                class="btn"
+                href="https://github.com/Omjihn/OpenSpaceFix/releases/latest/download/osf-vlan-windows-x86_64.zip"
+              >
+                <span>[STANDALONE OSF-VLAN]</span>
+                <span class="dl-filename">.zip</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="dl-card" data-os-card="linux">
+            <div class="dl-card-head">
+              <h3>Linux x86_64</h3>
+              <span class="pill" data-os-badge="linux">TAR.GZ</span>
+            </div>
+            <ul class="dl-list">
+              <li><code>openspacefix-gui</code>, <code>openspacefix</code>, <code>osf-vlan</code>, <code>osf-relay</code></li>
+              <li>Native <code>libsteam_api.so</code> + bundled Windows Proton DLLs</li>
+              <li><code>openspacefix-heroic.sh</code> + <code>systemd</code> unit with <code>SIGHUP</code> reload</li>
+            </ul>
+            <div class="dl-links">
+              <a
+                class="btn btn-primary"
+                href="https://github.com/Omjihn/OpenSpaceFix/releases/latest/download/openspacefix-linux-x86_64.tar.gz"
+              >
+                <span>[FULL BUNDLE]</span>
+                <span class="dl-filename">.tar.gz</span>
+              </a>
+              <a
+                class="btn"
+                href="https://github.com/Omjihn/OpenSpaceFix/releases/latest/download/osf-vlan-linux-x86_64.tar.gz"
+              >
+                <span>[STANDALONE OSF-VLAN]</span>
+                <span class="dl-filename">.tar.gz</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="dl-card">
+            <div class="dl-card-head">
+              <h3>Relay &amp; ARM64</h3>
+              <span class="pill">HEADLESS</span>
+            </div>
+            <ul class="dl-list">
+              <li>Self-hosted <code>osf-relay</code> for VPS &amp; Raspberry Pi</li>
+              <li>Headless <code>osf-vlan --daemon --config-dir</code> for ARM64 servers</li>
+              <li>Or deploy directly with <code>deploy/docker-compose.yml</code></li>
+            </ul>
+            <div class="dl-links">
+              <a
+                class="btn"
+                href="https://github.com/Omjihn/OpenSpaceFix/releases/latest/download/osf-relay-linux-x86_64.tar.gz"
+              >
+                <span>[OSF-RELAY X86_64]</span>
+                <span class="dl-filename">.tar.gz</span>
+              </a>
+              <a
+                class="btn"
+                href="https://github.com/Omjihn/OpenSpaceFix/releases/latest/download/osf-relay-linux-aarch64.tar.gz"
+              >
+                <span>[OSF-RELAY ARM64]</span>
+                <span class="dl-filename">.tar.gz</span>
+              </a>
+              <a
+                class="btn"
+                href="https://github.com/Omjihn/OpenSpaceFix/releases/latest/download/osf-vlan-linux-aarch64.tar.gz"
+              >
+                <span>[OSF-VLAN ARM64]</span>
+                <span class="dl-filename">.tar.gz</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM STATUS BAR -->
+  <footer class="footer-bar">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="status-indicator status-green">
+          <span class="status-dot"></span>LGPL-3.0-OR-LATER
+        </span>
+        <span>NO ACCOUNTS · NO TELEMETRY · ZERO INSTALLER</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Omjihn/OpenSpaceFix" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        <a href="https://github.com/Omjihn/OpenSpaceFix/tree/main/docs" target="_blank" rel="noopener noreferrer">DOCS</a>
+        <a href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/VIRTUAL_LAN.md" target="_blank" rel="noopener noreferrer">VIRTUAL LAN</a>
+        <a href="https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/RELAY_HOSTING.md" target="_blank" rel="noopener noreferrer">RELAY GUIDE</a>
+        <a href="https://github.com/Omjihn/OpenSpaceFix/issues" target="_blank" rel="noopener noreferrer">ISSUES</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

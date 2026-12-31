@@ -1,0 +1,3 @@
+[submodule "native/third_party/gbe_fork"]
+	path = native/third_party/gbe_fork
+	url = https://github.com/Omjihn/gbe_fork.git

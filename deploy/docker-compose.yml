@@ -1,0 +1,12 @@
+services:
+  osf-relay:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.relay
+    container_name: osf-relay
+    restart: unless-stopped
+    ports:
+      - "39660:39660/tcp"
+      - "39661:39661/udp"
+    environment:
+      - RUST_LOG=info

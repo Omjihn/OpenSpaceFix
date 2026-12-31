@@ -1,0 +1,20 @@
+# Multi-stage build for OpenSpaceFix signaling & UDP relay server
+FROM rust:1.83-slim AS builder
+
+WORKDIR /app
+COPY Cargo.toml Cargo.lock ./
+COPY crates ./crates
+
+RUN cargo build --release --locked -p osf-relay
+
+FROM debian:bookworm-slim
+
+RUN useradd --system --no-create-home --shell /usr/sbin/nologin osf
+COPY --from=builder /app/target/release/osf-relay /usr/local/bin/osf-relay
+
+USER osf
+EXPOSE 39660/tcp
+EXPOSE 39661/udp
+
+ENTRYPOINT ["/usr/local/bin/osf-relay"]
+CMD ["--bind", "0.0.0.0", "--signal-port", "39660", "--relay-port", "39661"]

@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Getting Started Guide
+    url: https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/GETTING_STARTED.md
+    about: Step-by-step walkthroughs for Steam co-op, Minecraft LAN, NO-TUN file sharing, and Ollama/NAS bridging.
+  - name: Troubleshooting & FAQ
+    url: https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/TROUBLESHOOTING.md
+    about: Common fixes for NAT/CGNAT, antivirus alerts, slow-host lobbies, Virtual LAN, and Steam updates.
+  - name: Report a Security Vulnerability
+    url: https://github.com/Omjihn/OpenSpaceFix/security/advisories/new
+    about: Please disclose security vulnerabilities privately via GitHub Security Advisories.

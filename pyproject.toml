@@ -1,0 +1,9 @@
+[project]
+name = "openspacefix-tools"
+version = "0.9.0"
+description = "Build orchestration, interface generation, and verification tooling for OpenSpaceFix"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tools/tests"]

@@ -1,0 +1,16 @@
+{
+  "appid": 480,
+  "name": "Spacewar (Template)",
+  "networking": {
+    "mode": "auto",
+    "tunnel_appid": 480,
+    "max_players": 4,
+    "auto_invite_delay_ms": 0,
+    "auto_invite_retry_cooldown_ms": 0,
+    "auto_invite_max_retries": 0
+  },
+  "compatibility": {
+    "steam_api_version": "auto",
+    "dlc_list": []
+  }
+}

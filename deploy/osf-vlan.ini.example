@@ -1,0 +1,41 @@
+# OpenSpaceFix Virtual LAN configuration
+[vlan]
+room = A3F91C
+signal = 127.0.0.1:39660
+relay = 127.0.0.1:39661
+stun = stun.l.google.com:19302
+name = Node
+peer_id =
+# Presets: general, minecraft, ollama, dedicated, custom
+preset = general
+target_ip =
+port_range =
+adapter_name = OSF-VLAN
+mtu = 1340
+# Transport mode: auto, p2p_only, relay_only
+mode = auto
+# Optional explicit /24 subnet or "auto" (recommended for multi-room --config-dir)
+subnet = auto
+# Attempt dual-stack IPv6 Direct P2P alongside IPv4 (bypasses IPv4 CGNAT)
+enable_ipv6 = true
+
+[security]
+encryption = required
+# passphrase = <set per-machine secret or leave blank and use allowed_pubkeys>
+# allowed_pubkeys = <64-hex-pubkey-1>,<64-hex-pubkey-2>
+# approved_pubkeys =
+# co_hosts =
+# owner_pubkey = <64-hex-owner-pubkey>
+# For unattended headless nodes, configure a passphrase or allowed_pubkeys and set false:
+manual_approval = auto
+allow_insecure_signaling = false
+# Persistent identity path under systemd StateDirectory=openspacefix:
+identity_file = /var/lib/openspacefix/identity.key
+
+[bridge]
+bridge_enabled = false
+# Format: label|cidr|tcp/udp/both|port[-end]|vport/none|any/pk1,pk2
+# bridge_rule = Local Ollama|127.0.0.1|tcp|11434|11434|any
+# bridge_rule = Home NAS|192.168.1.50|tcp|445|445|any
+# Client opt-in split-tunnel route (RFC1918 /24..=/32 only; never 127.0.0.1):
+# accepted_bridge_route = <bridge-peer-64-hex-pubkey>|192.168.1.0/24

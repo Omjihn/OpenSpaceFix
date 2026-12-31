@@ -1,0 +1,29 @@
+# Maintainer: OpenSpaceFix Contributors
+pkgname=openspacefix-vlan
+pkgver=0.9.0
+pkgrel=1
+pkgdesc="OpenSpaceFix Virtual TUN/TAP LAN, CLI, and P2P relay server"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Omjihn/OpenSpaceFix"
+license=('LGPL-3.0-or-later')
+depends=('glibc')
+makedepends=('cargo' 'git')
+backup=('etc/openspacefix/osf-vlan.ini')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/Omjihn/OpenSpaceFix/archive/refs/tags/v$pkgver.tar.gz")
+# Replace with the verified SHA-256 digest of the tagged release tarball before publishing.
+# Example: curl -sL <source-url> | sha256sum
+sha256sums=('REPLACE_WITH_RELEASE_SHA256')
+
+build() {
+  cd "OpenSpaceFix-$pkgver"
+  cargo build --release --locked -p osf-vlan -p osf-relay -p osf-cli
+}
+
+package() {
+  cd "OpenSpaceFix-$pkgver"
+  install -Dm755 "target/release/osf-vlan" "$pkgdir/usr/local/bin/osf-vlan"
+  install -Dm755 "target/release/osf-relay" "$pkgdir/usr/bin/osf-relay"
+  install -Dm755 "target/release/openspacefix" "$pkgdir/usr/bin/openspacefix"
+  install -Dm644 "deploy/osf-vlan.ini.example" "$pkgdir/etc/openspacefix/osf-vlan.ini"
+  install -Dm644 "deploy/osf-vlan.service" "$pkgdir/usr/lib/systemd/system/osf-vlan.service"
+}

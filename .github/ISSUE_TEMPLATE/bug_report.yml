@@ -1,0 +1,71 @@
+name: Bug Report
+description: Report a bug in OpenSpaceFix, osf-vlan, osf-relay, CLI, or the native wrapper.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before opening an issue, check [`docs/TROUBLESHOOTING.md`](https://github.com/Omjihn/OpenSpaceFix/blob/main/docs/TROUBLESHOOTING.md) for quick fixes.
+        **Privacy reminder:** Remove any public IP addresses, room passphrases, private keys, or personal paths before submitting.
+
+  - type: input
+    id: version
+    attributes:
+      label: OpenSpaceFix Version
+      placeholder: e.g. v0.9.0 (or commit hash)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux
+        - Steam Deck (SteamOS)
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - osf-gui (Desktop App)
+        - osf-vlan (Virtual LAN / File Share / Bridge)
+        - osf-cli (Command Line)
+        - osf-relay (Signaling / Relay Server)
+        - native (steam_api Wrapper)
+        - Website / Docs
+    validations:
+      required: true
+
+  - type: input
+    id: nat
+    attributes:
+      label: NAT Diagnosis (optional)
+      description: From the NET tab → DIAGNOSE NAT or `openspacefix diagnose`.
+      placeholder: e.g. CONE_NAT / IPv6 READY, or SYMMETRIC_NAT
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce & Expected Behavior
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        Expected: ...
+        Actual: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console Log / Output (redact personal IPs!)
+      description: Copy from the CONSOLE drawer in openspacefix-gui or CLI output.
+      render: text

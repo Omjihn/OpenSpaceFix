@@ -1,0 +1,44 @@
+{
+  "games": {
+    "480": {
+      "status": "WORKS",
+      "note": "Spacewar Steamworks test app"
+    },
+    "1966720": {
+      "status": "WORKS",
+      "note": "Lethal Company Steamworks P2P co-op"
+    },
+    "2683150": {
+      "status": "WORKS",
+      "note": "Ale & Tale Tavern Steamworks P2P co-op (if auto-invite fires before host finishes initializing, set AutoInviteDelayMs=3000, AutoInviteRetryCooldownMs=5000, AutoInviteMaxRetries=3 or click Join manually)"
+    },
+    "3164500": {
+      "status": "WORKS",
+      "note": "Schedule I Steamworks P2P co-op"
+    },
+    "3892270": {
+      "status": "WORKS",
+      "note": "Gamble With Your Friends Steamworks P2P co-op"
+    },
+    "1522820": {
+      "status": "HANDLER_FIXABLE",
+      "note": "Orcs Must Die! 3 (EOSSDK) — works over osf-vlan with a user-supplied EOSSDK emulator and local handler"
+    },
+    "1812450": {
+      "status": "HANDLER_FIXABLE",
+      "note": "Bellwright (EOSSDK) — works over osf-vlan with a user-supplied EOSSDK emulator and local handler"
+    },
+    "3241660": {
+      "status": "HANDLER_FIXABLE",
+      "note": "R.E.P.O. (Photon) — works with a self-hosted open-source local Photon server and local handler"
+    },
+    "3527290": {
+      "status": "HANDLER_FIXABLE",
+      "note": "PEAK (Photon/EOSSDK) — works with a self-hosted open-source local Photon server and local handler"
+    },
+    "201790": {
+      "status": "STEAMSTUB",
+      "note": "Orcs Must Die! 2 (32-bit) — not working due to SteamStub Variant 2.1 (.bind) DRM"
+    }
+  }
+}

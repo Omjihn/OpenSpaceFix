@@ -1,0 +1,9 @@
+LIBRARY steam_api64
+EXPORTS
+    SteamAPI_Init
+    SteamAPI_Shutdown
+    SteamAPI_RunCallbacks
+    SteamAPI_RestartAppIfNecessary
+    SteamAPI_IsSteamRunning
+    SteamInternal_CreateInterface
+    SteamInternal_FindOrCreateUserInterface

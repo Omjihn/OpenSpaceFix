@@ -1,0 +1,448 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      clean_build:
+        description: "Bypass build caches and rebuild everything from scratch"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+
+env:
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  build-windows-x64:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: recursive
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+
+      - name: Cache Cargo release build (Windows x64)
+        if: "${{ !inputs.clean_build }}"
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/release/deps
+            target/release/build
+            target/release/.fingerprint
+          key: cargo-rel-win-x64-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: cargo-rel-win-x64-
+
+      - name: Compute gbe_fork cache key
+        id: gbe_key
+        shell: pwsh
+        run: echo "sha=$(git rev-parse HEAD:native/third_party/gbe_fork)" >> $env:GITHUB_OUTPUT
+
+      - name: Cache built gbe_fork x64 DLLs
+        id: gbe_out_x64
+        if: "${{ !inputs.clean_build }}"
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: gbe-out-x64
+          key: gbe-bin-win-x64-${{ steps.gbe_key.outputs.sha }}-${{ hashFiles('tools/build_gbe.py') }}
+
+      - name: Cache gbe_fork Windows x64 dependencies
+        if: "${{ !inputs.clean_build && steps.gbe_out_x64.outputs.cache-hit != 'true' }}"
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: build/gd
+          key: gbe-deps-win-x64-${{ hashFiles('native/third_party/gbe_fork/premake5-deps.lua') }}
+
+      - name: Build Rust binaries (Windows)
+        run: cargo build --release --workspace
+
+      - name: Build gbe_fork 64-bit regular & experimental DLLs
+        if: "${{ inputs.clean_build || steps.gbe_out_x64.outputs.cache-hit != 'true' }}"
+        shell: pwsh
+        run: |
+          python tools/build_gbe.py --experimental --deps
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/build_gbe.py --experimental
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/build_gbe.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force gbe-out-x64 | Out-Null
+          $regDll64 = if (Test-Path target/release/steam_api64.dll) { "target/release/steam_api64.dll" } else { "build/native/Release/steam_api64.dll" }
+          $expDll64 = if (Test-Path target/release/experimental/steam_api64.dll) { "target/release/experimental/steam_api64.dll" } else { "build/native/Release/experimental/steam_api64.dll" }
+          Copy-Item $regDll64 gbe-out-x64/steam_api64.dll
+          Copy-Item $expDll64 gbe-out-x64/steam_api64-experimental.dll
+
+      - name: Stage Windows x64 binaries & DLLs
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force stage-x64 | Out-Null
+          Copy-Item target/release/openspacefix.exe stage-x64/
+          Copy-Item target/release/openspacefix-gui.exe stage-x64/
+          Copy-Item target/release/osf-vlan.exe stage-x64/
+          Copy-Item gbe-out-x64/steam_api64.dll stage-x64/steam_api64.dll
+          Copy-Item gbe-out-x64/steam_api64-experimental.dll stage-x64/steam_api64-experimental.dll
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: windows-x64-stage
+          path: stage-x64/*
+          retention-days: 1
+
+  build-windows-win32:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: recursive
+
+      - name: Compute gbe_fork cache key
+        id: gbe_key
+        shell: pwsh
+        run: echo "sha=$(git rev-parse HEAD:native/third_party/gbe_fork)" >> $env:GITHUB_OUTPUT
+
+      - name: Cache built gbe_fork Win32 DLLs
+        id: gbe_out_win32
+        if: "${{ !inputs.clean_build }}"
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: gbe-out-win32
+          key: gbe-bin-win-x86-${{ steps.gbe_key.outputs.sha }}-${{ hashFiles('tools/build_gbe.py') }}
+
+      - name: Cache gbe_fork Windows Win32 dependencies
+        if: "${{ !inputs.clean_build && steps.gbe_out_win32.outputs.cache-hit != 'true' }}"
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: build/gd
+          key: gbe-deps-win-x86-${{ hashFiles('native/third_party/gbe_fork/premake5-deps.lua') }}
+
+      - name: Build gbe_fork 32-bit regular & experimental DLLs
+        if: "${{ inputs.clean_build || steps.gbe_out_win32.outputs.cache-hit != 'true' }}"
+        shell: pwsh
+        run: |
+          python tools/build_gbe.py --arch Win32 --experimental --deps
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/build_gbe.py --arch Win32 --experimental
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/build_gbe.py --arch Win32
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force gbe-out-win32 | Out-Null
+          $regDll32 = if (Test-Path target/release/steam_api.dll) { "target/release/steam_api.dll" } else { "build/native/Release/steam_api.dll" }
+          $expDll32 = if (Test-Path target/release/experimental/steam_api.dll) { "target/release/experimental/steam_api.dll" } else { "build/native/Release/experimental/steam_api.dll" }
+          Copy-Item $regDll32 gbe-out-win32/steam_api.dll
+          Copy-Item $expDll32 gbe-out-win32/steam_api-experimental.dll
+
+      - name: Stage Windows Win32 DLLs
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force stage-win32 | Out-Null
+          Copy-Item gbe-out-win32/steam_api.dll stage-win32/steam_api.dll
+          Copy-Item gbe-out-win32/steam_api-experimental.dll stage-win32/steam_api-experimental.dll
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: windows-win32-stage
+          path: stage-win32/*
+          retention-days: 1
+
+  package-windows:
+    needs: [build-windows-x64, build-windows-win32]
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: windows-x64-stage
+          path: stage
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: windows-win32-stage
+          path: stage
+
+      - name: Stage Windows release assets
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/windows/experimental | Out-Null
+          New-Item -ItemType Directory -Force dist/osf-vlan-windows | Out-Null
+          Invoke-WebRequest -Uri "https://www.wintun.net/builds/wintun-0.14.1.zip" -OutFile wintun.zip
+          $expectedSha = "07c256185d6ee3652e09fa55c0b673e2624b565e02c4b9091c79ca7d2f24ef51"
+          $actualSha = (Get-FileHash -Algorithm SHA256 wintun.zip).Hash.ToLowerInvariant()
+          if ($actualSha -ne $expectedSha) {
+            Write-Error "wintun.zip SHA-256 mismatch: expected $expectedSha, got $actualSha"
+            exit 1
+          }
+          Expand-Archive -Path wintun.zip -DestinationPath wintun_tmp -Force
+          $wintunDll = "wintun_tmp/wintun/bin/amd64/wintun.dll"
+          $sig = Get-AuthenticodeSignature -FilePath $wintunDll
+          if ($sig.Status -ne 'Valid') {
+            Write-Error "wintun.dll Authenticode signature invalid: $($sig.Status)"
+            exit 1
+          }
+          Copy-Item $wintunDll dist/windows/wintun.dll
+          Copy-Item $wintunDll dist/osf-vlan-windows/wintun.dll
+          Copy-Item stage/openspacefix.exe dist/windows/
+          Copy-Item stage/openspacefix-gui.exe dist/windows/
+          Copy-Item stage/osf-vlan.exe dist/windows/
+          Copy-Item stage/osf-vlan.exe dist/osf-vlan-windows/
+          Copy-Item stage/steam_api64.dll dist/windows/steam_api64.dll
+          Copy-Item stage/steam_api64-experimental.dll dist/windows/experimental/steam_api64.dll
+          Copy-Item stage/steam_api64.dll dist/steam_api64.dll
+          Copy-Item stage/steam_api64-experimental.dll dist/steam_api64-experimental.dll
+          Copy-Item stage/steam_api.dll dist/windows/steam_api.dll
+          Copy-Item stage/steam_api-experimental.dll dist/windows/experimental/steam_api.dll
+          Copy-Item stage/steam_api.dll dist/steam_api.dll
+          Copy-Item stage/steam_api-experimental.dll dist/steam_api-experimental.dll
+          Compress-Archive -Path dist/windows/* -DestinationPath dist/openspacefix-windows-x86_64.zip -Force
+          Compress-Archive -Path dist/osf-vlan-windows/* -DestinationPath dist/osf-vlan-windows-x86_64.zip -Force
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: windows-assets
+          retention-days: 1
+          path: |
+            dist/openspacefix-windows-x86_64.zip
+            dist/osf-vlan-windows-x86_64.zip
+            dist/steam_api64.dll
+            dist/steam_api64-experimental.dll
+            dist/steam_api.dll
+            dist/steam_api-experimental.dll
+
+  build-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: recursive
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+
+      - name: Cache Cargo release build (Linux x64)
+        if: "${{ !inputs.clean_build }}"
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/release/deps
+            target/release/build
+            target/release/.fingerprint
+          key: cargo-rel-linux-x64-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: cargo-rel-linux-x64-
+
+      - name: Compute gbe_fork cache key
+        id: gbe_key
+        run: echo "sha=$(git rev-parse HEAD:native/third_party/gbe_fork)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache built gbe_fork Linux .so
+        id: gbe_out_linux
+        if: "${{ !inputs.clean_build }}"
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: gbe-out-linux
+          key: gbe-bin-linux-x64-${{ steps.gbe_key.outputs.sha }}-${{ hashFiles('tools/build_gbe.py') }}
+
+      - name: Cache gbe_fork Linux dependencies
+        if: "${{ !inputs.clean_build && steps.gbe_out_linux.outputs.cache-hit != 'true' }}"
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: build/gd
+          key: gbe-deps-linux-x64-${{ hashFiles('native/third_party/gbe_fork/premake5-deps.lua') }}
+
+      - name: Install Linux build deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libxkbcommon-dev libwayland-dev libgl-dev libgtk-3-dev
+
+      - name: Build Rust binaries (Linux)
+        run: cargo build --release --workspace
+
+      - name: Build gbe_fork libsteam_api.so (Linux)
+        if: "${{ inputs.clean_build || steps.gbe_out_linux.outputs.cache-hit != 'true' }}"
+        run: |
+          python3 tools/build_gbe.py --deps
+          python3 tools/build_gbe.py
+          mkdir -p gbe-out-linux
+          if [ -f target/release/libsteam_api.so ]; then
+            cp target/release/libsteam_api.so gbe-out-linux/
+          fi
+
+      - name: Stage Linux binaries & .so
+        run: |
+          mkdir -p stage-linux dist/osf-vlan-linux
+          cp target/release/openspacefix stage-linux/
+          cp target/release/openspacefix-gui stage-linux/
+          cp target/release/osf-relay stage-linux/
+          cp target/release/osf-vlan stage-linux/
+          cp tools/linux/openspacefix-heroic.sh stage-linux/
+          chmod +x stage-linux/openspacefix-heroic.sh
+          cp target/release/osf-vlan dist/osf-vlan-linux/
+          if [ -f gbe-out-linux/libsteam_api.so ]; then
+            cp gbe-out-linux/libsteam_api.so stage-linux/
+            cp gbe-out-linux/libsteam_api.so dist/libsteam_api.so
+          fi
+          tar -czf dist/osf-vlan-linux-x86_64.tar.gz -C dist/osf-vlan-linux .
+          tar -czf dist/osf-relay-linux-x86_64.tar.gz -C target/release osf-relay
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: linux-stage
+          path: stage-linux/*
+          retention-days: 1
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: linux-assets
+          retention-days: 1
+          path: |
+            dist/osf-vlan-linux-x86_64.tar.gz
+            dist/osf-relay-linux-x86_64.tar.gz
+            dist/libsteam_api.so
+
+  package-linux:
+    needs: [build-linux, build-windows-x64, build-windows-win32]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: linux-stage
+          path: dist/linux
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: windows-x64-stage
+          path: win64
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: windows-win32-stage
+          path: win32
+
+      - name: Bundle Windows Proton DLLs into Linux tarball
+        run: |
+          mkdir -p dist/linux/experimental
+          cp win64/steam_api64.dll dist/linux/steam_api64.dll
+          cp win64/steam_api64-experimental.dll dist/linux/experimental/steam_api64.dll
+          cp win32/steam_api.dll dist/linux/steam_api.dll
+          cp win32/steam_api-experimental.dll dist/linux/experimental/steam_api.dll
+          chmod +x dist/linux/openspacefix dist/linux/openspacefix-gui dist/linux/osf-relay dist/linux/osf-vlan dist/linux/openspacefix-heroic.sh
+          tar -czf dist/openspacefix-linux-x86_64.tar.gz -C dist/linux .
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: linux-bundle
+          path: dist/openspacefix-linux-x86_64.tar.gz
+          retention-days: 1
+
+  build-linux-arm64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          targets: aarch64-unknown-linux-gnu
+
+      - name: Cache Cargo release build (Linux ARM64)
+        if: "${{ !inputs.clean_build }}"
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/aarch64-unknown-linux-gnu/release/deps
+            target/aarch64-unknown-linux-gnu/release/build
+            target/aarch64-unknown-linux-gnu/release/.fingerprint
+          key: cargo-rel-linux-arm64-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: cargo-rel-linux-arm64-
+
+      - name: Install ARM64 cross-compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-aarch64-linux-gnu
+
+      - name: Build headless binaries (Linux ARM64)
+        env:
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+        run: cargo build --release --target aarch64-unknown-linux-gnu -p osf-relay -p osf-vlan -p osf-cli
+
+      - name: Stage Linux ARM64 release assets
+        run: |
+          mkdir -p dist/arm64
+          tar -czf dist/osf-vlan-linux-aarch64.tar.gz -C target/aarch64-unknown-linux-gnu/release osf-vlan
+          tar -czf dist/osf-relay-linux-aarch64.tar.gz -C target/aarch64-unknown-linux-gnu/release osf-relay
+          tar -czf dist/openspacefix-cli-linux-aarch64.tar.gz -C target/aarch64-unknown-linux-gnu/release openspacefix
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: linux-arm64-assets
+          retention-days: 1
+          path: |
+            dist/osf-vlan-linux-aarch64.tar.gz
+            dist/osf-relay-linux-aarch64.tar.gz
+            dist/openspacefix-cli-linux-aarch64.tar.gz
+
+  publish-release:
+    needs: [package-windows, package-linux, build-linux-arm64]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Generate wrappers.sha256 and SHA256SUMS.txt manifests
+        run: |
+          cd artifacts
+          : > wrappers.sha256
+          for f in steam_api64.dll steam_api64-experimental.dll steam_api.dll steam_api-experimental.dll libsteam_api.so; do
+            if [ -f "$f" ]; then
+              sha256sum "$f" >> wrappers.sha256
+            fi
+          done
+          cat wrappers.sha256
+          : > SHA256SUMS.txt
+          for f in *.zip *.tar.gz; do
+            if [ -f "$f" ]; then
+              sha256sum "$f" >> SHA256SUMS.txt
+            fi
+          done
+          cat SHA256SUMS.txt
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+        with:
+          subject-path: |
+            artifacts/*.zip
+            artifacts/*.tar.gz
+            artifacts/*.dll
+            artifacts/*.so
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          files: artifacts/*

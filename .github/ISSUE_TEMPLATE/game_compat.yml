@@ -1,0 +1,62 @@
+name: Game Compatibility Report
+description: Report whether a game works, needs workarounds, or fails with OpenSpaceFix.
+title: "[Compat] "
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping grow [`configs/compat_db.json`](https://github.com/Omjihn/OpenSpaceFix/blob/main/configs/compat_db.json)!
+        Tip: You can click **REPORT** inside `openspacefix-gui` → **GAMES** to generate a ready-to-paste summary.
+
+  - type: input
+    id: game_name
+    attributes:
+      label: Game Name
+      placeholder: e.g. Lethal Company
+    validations:
+      required: true
+
+  - type: input
+    id: appid
+    attributes:
+      label: Steam AppID (or Launcher / Store)
+      placeholder: e.g. 1966720 (or Epic / GOG / Standalone)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options:
+        - Works
+        - Works with workarounds
+        - Broken
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - Linux (Native)
+        - Linux (Proton / Wine / Heroic / Lutris)
+        - Steam Deck
+        - Mixed (Windows + Linux)
+    validations:
+      required: true
+
+  - type: textarea
+    id: report_output
+    attributes:
+      label: GUI REPORT Output / Workarounds & Notes
+      description: Paste the summary from the GUI's REPORT button and note any required settings (e.g., AutoInviteDelayMs, VLAN preset, custom patch options). Remove any personal IP addresses, passphrases, or private paths.
+      placeholder: |
+        Summary / required settings:
+        - Mode: auto
+        - Notes: ...
+    validations:
+      required: true

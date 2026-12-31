@@ -1,0 +1,87 @@
+name: OpenSpaceFix CI
+
+on:
+  pull_request:
+    paths-ignore:
+      - "docs/**"
+      - "site/**"
+      - "**.md"
+      - "LICENSE"
+      - ".github/ISSUE_TEMPLATE/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  rust:
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - name: Cache Cargo dependencies & target
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/debug/deps
+            target/debug/build
+            target/debug/.fingerprint
+          key: cargo-ci-${{ runner.os }}-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: cargo-ci-${{ runner.os }}-
+      - run: cargo clippy --workspace --all-targets
+      - run: cargo test --workspace
+
+  native:
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: true
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release
+      - name: Run native unit tests (Linux)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          ./build/native/ipv6_endpoint_test
+          ./build/native/bridge_crypto_test
+          ./build/native/auto_invite_scheduler_test
+      - name: Run native unit tests (Windows)
+        if: matrix.os == 'windows-latest'
+        run: |
+          ./build/native/Release/ipv6_endpoint_test.exe
+          ./build/native/Release/bridge_crypto_test.exe
+          ./build/native/Release/auto_invite_scheduler_test.exe
+      - name: Build 32-bit Windows native wrapper
+        if: matrix.os == 'windows-latest'
+        run: |
+          cmake -S . -B build-x86 -A Win32 -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-x86 --config Release
+
+  python-tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tools/tests -v

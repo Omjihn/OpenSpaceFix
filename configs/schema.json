@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenSpaceFix Game Profile",
+  "type": "object",
+  "required": ["appid", "name", "networking"],
+  "properties": {
+    "appid": { "type": "integer", "minimum": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "networking": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["auto", "p2p_only", "relay_only", "steam_sdr", "lan", "offline"]
+        },
+        "tunnel_appid": { "type": "integer", "minimum": 1, "default": 480 },
+        "max_players": { "type": "integer", "minimum": 1, "default": 4 },
+        "experimental": { "type": "boolean", "default": false },
+        "requires_vlan": { "type": "boolean", "default": false },
+        "auto_accept_invites": { "type": "boolean", "default": false },
+        "auto_send_invites": { "type": "boolean", "default": false },
+        "auto_invite_delay_ms": { "type": "integer", "minimum": 0, "maximum": 60000, "default": 0 },
+        "auto_invite_retry_cooldown_ms": { "type": "integer", "minimum": 0, "maximum": 120000, "default": 0 },
+        "auto_invite_max_retries": { "type": "integer", "minimum": 0, "maximum": 10, "default": 0 }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "steam_api_version": { "type": "string" },
+        "dlc_list": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}
