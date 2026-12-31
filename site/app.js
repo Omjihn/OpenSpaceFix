@@ -200,11 +200,19 @@
     }
   }
 
-  // 5. Optional live GitHub Releases metadata (fails silently if offline or rate-limited)
-  fetch('https://api.github.com/repos/Omjihn/OpenSpaceFix/releases/latest', {
-    headers: { Accept: 'application/vnd.github+json' },
-  })
-    .then((res) => (res.ok ? res.json() : null))
+  // 5. Optional live GitHub Releases metadata (supports pre-releases; fails silently if offline or rate-limited)
+  const ghHeaders = { Accept: 'application/vnd.github+json' };
+  const fetchLatestOrPrerelease = () =>
+    fetch('https://api.github.com/repos/Omjihn/OpenSpaceFix/releases/latest', { headers: ghHeaders })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((latest) => {
+        if (latest && latest.tag_name) return latest;
+        return fetch('https://api.github.com/repos/Omjihn/OpenSpaceFix/releases?per_page=5', { headers: ghHeaders })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((list) => (Array.isArray(list) ? list.find((r) => r && !r.draft && r.tag_name) || null : null));
+      });
+
+  fetchLatestOrPrerelease()
     .then((data) => {
       if (!data || !data.tag_name) return;
       const tag = data.tag_name;
@@ -217,7 +225,7 @@
         navPill.classList.add('pill-green');
       }
       if (tagText) {
-        tagText.textContent = `LATEST RELEASE: ${tag}`;
+        tagText.textContent = data.prerelease ? `PRE-RELEASE: ${tag}` : `LATEST RELEASE: ${tag}`;
       }
       if (dateText && data.published_at) {
         const d = new Date(data.published_at);
@@ -225,8 +233,18 @@
           dateText.textContent = `Published ${d.toISOString().slice(0, 10)} · Built via GitHub Actions CI`;
         }
       }
+
+      document.querySelectorAll('a[data-release-asset]').forEach((link) => {
+        const asset = link.getAttribute('data-release-asset');
+        if (asset) {
+          link.setAttribute(
+            'href',
+            `https://github.com/Omjihn/OpenSpaceFix/releases/download/${encodeURIComponent(tag)}/${asset}`
+          );
+        }
+      });
     })
     .catch(() => {
-      // Static /releases/latest/download/ URLs remain active as fallback
+      // Static /releases/download/v0.9.0/ URLs remain active as fallback
     });
 })();

@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Omjihn/OpenSpaceFix/releases/latest"><img src="https://img.shields.io/github/v/release/Omjihn/OpenSpaceFix?style=flat-square&color=111111" alt="Latest Release" /></a>
+  <a href="https://github.com/Omjihn/OpenSpaceFix/releases"><img src="https://img.shields.io/github/v/release/Omjihn/OpenSpaceFix?include_prereleases&style=flat-square&color=111111" alt="Latest Release" /></a>
   <a href="https://github.com/Omjihn/OpenSpaceFix/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Omjihn/OpenSpaceFix/ci.yml?style=flat-square&label=CI" alt="CI Status" /></a>
   <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux-111111?style=flat-square" alt="Platforms: Windows | Linux" />
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-LGPL--3.0%2B-111111?style=flat-square" alt="License: LGPL-3.0+" /></a>
