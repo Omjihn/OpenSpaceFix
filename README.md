@@ -192,3 +192,5 @@ OpenSpaceFix builds on the work of the open-source community, and would not be p
 - **[Mr_Goldberg](https://gitlab.com/Mr_Goldberg/goldberg_emulator)** — creator of the original **Goldberg Steam Emulator**, which laid the foundation for open-source Steamworks emulation.
 - **[Detanup01](https://github.com/Detanup01/gbe_fork)** and all **`gbe_fork`** contributors — for maintaining and extending the Goldberg Steam Emulator fork that powers OpenSpaceFix's Steamworks layer.
 - **[ValveSoftware/GameNetworkingSockets](https://github.com/ValveSoftware/GameNetworkingSockets)** — for the BSD-licensed P2P transport layer.
+
+> **Note:** OpenSpaceFix is developed with AI assistance.
